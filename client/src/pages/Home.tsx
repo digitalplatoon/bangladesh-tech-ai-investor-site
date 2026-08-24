@@ -1,25 +1,78 @@
+/** Delta Ledger: evidence-led financial editorial layout with bilingual hierarchy. */
+import { useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Check, ChevronRight, CircleAlert, ExternalLink, Languages, Menu, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const assets = {
+  hero: "/manus-storage/bangladesh-ai-delta-hero_25426ea7.png",
+  logo: "/manus-storage/delta-ledger-mark_0ffae6d6.png",
+  nlp: "/manus-storage/bangladesh-bengali-nlp_9fe4e1ed.png",
+  agri: "/manus-storage/bangladesh-agritech-rmg_8f6630c2.png",
+  fintech: "/manus-storage/bangladesh-fintech-cyber_46da2969.png",
+};
+
+const sectors = [
+  ["01", "AI-enabled ITES / BPO automation", "AI-চালিত ITES / BPO অটোমেশন", "4.50", "Fastest revenue path", "Convert services cash flow into recurring software through workflow automation, data operations, QA, customer support, and cyber delivery.", "Paid pilots • export revenue • human-in-the-loop margin"],
+  ["02", "Bengali NLP / voice AI", "বাংলা NLP / ভয়েস AI", "4.15", "Defensible local data", "Bangla speech, document intelligence, contact-centre copilots, and public-service assistants reward local language datasets and workflow integration.", "Domain corpora • evaluation data • enterprise distribution"],
+  ["03", "Fintech AI: fraud, KYC, credit", "ফিনটেক AI: জালিয়াতি, KYC, ক্রেডিট", "3.80", "Trust infrastructure", "High mobile-finance transaction intensity makes risk decisioning, fraud prevention, KYC automation, and credit intelligence measurable products.", "Loss avoided • onboarding speed • regulated buyers"],
+  ["04", "Cybersecurity AI", "সাইবার নিরাপত্তা AI", "3.70", "Mandatory demand", "Threat detection, identity protection, compliance monitoring, and response automation match growing institutional cyber requirements.", "Compliance budgets • recurring contracts • trusted delivery"],
+  ["05", "RMG computer vision", "তৈরি পোশাক কম্পিউটার ভিশন", "3.45", "Exporter productivity", "Quality inspection, predictive maintenance, production planning, energy optimisation, and worker safety link directly to export KPIs.", "Defect reduction • delivery performance • anchor factories"],
+  ["06", "Agritech AI", "এগ্রিটেক AI", "3.25", "Longer distribution curve", "Crop health, weather advisory, price forecasting, and agricultural credit need institutional channels to reach scale.", "Telco/bank partnerships • outcome pricing • embedded finance"],
+];
+
+const sourceLinks = [
+  ["World Bank — ICT service exports", "https://data.worldbank.org/indicator/BX.GSR.CCIS.CD"],
+  ["World Bank — Internet use", "https://data.worldbank.org/indicator/IT.NET.USER.ZS"],
+  ["Oxford Insights — AI Readiness 2025", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/"],
+  ["Invest Bangladesh / BIDA — IT-ITeS", "https://investbangladesh.gov.bd/investment-sector/it-it-enabled-services"],
+  ["LightCastle — Startup Investments H1 2026", "https://lightcastlepartners.com/insights/2026/07/bangladesh-startup-investments-2026/"],
+  ["Startup Bangladesh — Who We Are", "https://www.startupbangladesh.vc/about/about-who-we-are/"],
+];
+
+function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="eyebrow"><i></i>{children}</div>; }
+function Metric({ value, label, source, tone }: { value: string; label: string; source: string; tone: string }) {
+  return <article className={`metric ${tone}`}><strong>{value}</strong><p>{label}</p><small>{source}</small></article>;
+}
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [banglaFirst, setBanglaFirst] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [selected, setSelected] = useState(0);
+  const sector = sectors[selected];
+  const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
+  const title = banglaFirst ? "বাংলাদেশের AI সুযোগ একটি নির্মাণ ও বাস্তবায়নের গল্প।" : "Bangladesh’s AI opportunity is a build-and-execute story.";
+  const subtitle = banglaFirst ? "Turn local intelligence into a trusted, cost-competitive platform for South Asia and global services." : "স্থানীয় বুদ্ধিমত্তাকে দক্ষিণ এশিয়া ও বৈশ্বিক সেবার জন্য নির্ভরযোগ্য, সাশ্রয়ী প্ল্যাটফর্মে রূপান্তর করুন।";
 
-  return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
-    </div>
-  );
+  return <main id="top">
+    <header className="site-header">
+      <a className="brand" href="#top"><img src={assets.logo} alt="Delta Ledger double-channel mark" /><span><b>Bangladesh</b> Tech &amp; AI <em>2030</em><small>DELTA LEDGER</small></span></a>
+      <nav className={menuOpen ? "open" : ""}>{[["Thesis","thesis"],["Signals","signals"],["Sectors","sectors"],["Scenarios","scenarios"],["Policy","policy"]].map(([label,id]) => <button key={id} onClick={() => go(id)}>{label}</button>)}</nav>
+      <div className="header-actions"><Button variant="ghost" className="lang-button" onClick={() => setBanglaFirst(!banglaFirst)}><Languages size={16} />{banglaFirst ? "EN first" : "বাংলা first"}</Button><Button className="source-button" onClick={() => go("sources")}>Sources <ArrowDownRight size={15} /></Button><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
+    </header>
+
+    <section className="hero">
+      <div className="hero-copy"><Eyebrow>Evidence-led investor map <em>•</em> 24 August 2026</Eyebrow><h1>{title}</h1><p className="hero-bn">{subtitle}</p><p className="hero-summary">The strongest thesis is not a frontier-model race. It is a trusted, cost-competitive delivery and product platform for South Asia and global services.</p><Button className="primary-button" onClick={() => go("thesis")}>Explore the thesis <ChevronRight size={18} /></Button><p className="caution"><CircleAlert size={15} /> Reported data, analytical scenarios, and draft policy are shown separately.</p></div>
+      <div className="hero-visual"><img src={assets.hero} alt="Abstract Bangladesh delta transformed into AI data channels" /><div className="hero-label"><small>DELTA LEDGER</small><b>Local intelligence<br />Regional revenue</b></div><span className="marker m1">Bangla AI</span><span className="marker m2">Export ITES</span><span className="marker m3">Industry AI</span></div><div className="hero-band"></div>
+    </section>
+
+    <section className="metrics"><Metric value="+83%" label="ICT-service export growth, 2020–2025" source="WORLD BANK WDI" tone="blue" /><Metric value="53.4%" label="Internet use in 2024, from 36.1% in 2020" source="WORLD BANK WDI" tone="teal" /><Metric value="$2.11B" label="Domestic IT-services market in 2025" source="BIDA ESTIMATE" tone="green" /><Metric value="48.37" label="Government AI readiness; 75 / 195" source="OXFORD INSIGHTS 2025" tone="amber" /></section>
+
+    <section id="thesis" className="section thesis"><span className="side-note">01 / INVESTMENT THESIS</span><div><Eyebrow>The strategic position</Eyebrow><h2>Don’t underwrite Bangladesh as a smaller India.</h2><p className="bn-line">বাংলাদেশকে ছোট ভারত হিসেবে নয়, বিশেষায়িত AI ডেলিভারি প্ল্যাটফর্ম হিসেবে মূল্যায়ন করুন।</p><p>India is the scale benchmark. Bangladesh’s credible advantage is different: cost-competitive services, Bangla-language demand, and growing digital access can sell <b>AI-enabled outcomes</b> into domestic and export markets.</p></div><div className="lanes"><article><b>01</b><h3>Exportable AI services</h3><p>Move from labor-only delivery to managed outcomes, reusable software, and cross-border revenue.</p></article><article><b>02</b><h3>Local-language intelligence</h3><p>Build defensibility from Bangla speech, documents, code-switching, and workflow data.</p></article><article><b>03</b><h3>Vertical productivity</h3><p>Focus where buyers quantify time saved, defects reduced, risk avoided, or revenue unlocked.</p></article></div></section>
+
+    <section id="signals" className="section signals"><span className="side-note">02 / MARKET SIGNALS</span><Eyebrow>Real capability, incomplete execution</Eyebrow><h2>The data says: opportunity exists—but execution is the investment question.</h2><div className="certainty-legend"><span className="reported">Reported evidence</span><span className="operational">Operational signal</span><span className="watch">Watchpoint</span></div><div className="signal-grid"><article className="chart-card"><header><b>ICT service exports</b><small className="reported">Reported / World Bank</small></header>{[["Bangladesh","20%","34%","$0.4 → $0.7"],["India","49%","100%","$99.5 → $200.3"],["Philippines","8%","11%","$5.9 → $8.8"]].map(([name,a,b,value])=><div className="bar-row" key={name}><span>{name}</span><div><i style={{height:a}}></i><i style={{height:b}}></i></div><b>{value}</b></div>)}<footer><span><i></i> 2020</span><span><i></i> 2025</span><em>World Bank WDI</em></footer></article><article className="readiness"><header><b>Government AI readiness</b><small className="operational">Operational signal</small></header>{[["India",66.55,"#1f5eff"],["Philippines",60.51,"#17a89b"],["Vietnam",59.98,"#57a9fb"],["Bangladesh",48.37,"#e58a20"]].map(([name,score,color])=><div key={name}><span>{name}</span><i><b style={{width:`${score}%`,background:color as string}}></b></i><strong>{score}</strong></div>)}<p>Relative readiness signal—not a commercial return forecast.</p></article><article className="funding"><header><b>Startup capital</b><small className="watch">Watchpoint</small></header><div className="funding-value"><strong>$120M</strong><ArrowDownRight /><strong>$6M</strong></div><p>Funding contracted sharply. Favor milestone-based capital, governance, and companies that can bridge to export revenue.</p><small>LIGHTCASTLE PARTNERS</small></article></div></section>
+
+    <section id="sectors" className="section sector-section"><span className="side-note">03 / ROI MAP</span><div className="intro-split"><div><Eyebrow>2030 foreign-investor priority</Eyebrow><h2>Where can capital earn the best risk-adjusted return?</h2></div><p>Scores prioritize monetisation speed, exportability, capital efficiency, defensibility, policy tailwind, and execution readiness. They are an analytical prioritisation tool, not expected returns.</p></div><div className="sector-explorer"><div className="sector-list">{sectors.map((item,index)=><button key={item[0]} onClick={()=>setSelected(index)} className={selected===index?"selected":""}><b>{item[0]}</b><span><strong>{item[1]}</strong><em>{item[2]}</em></span><i>{item[3]}</i></button>)}</div><div className="sector-detail"><small>{sector[4]}</small><h3>{sector[1]}</h3><p className="bn-line">{sector[2]}</p><p>{sector[5]}</p><div className="score"><span>ROI PRIORITY SCORE</span><b>{sector[3]}<em>/ 5.0</em></b></div><div className="gate"><Check size={17} /><span><b>Investor evidence gate</b>{sector[6]}</span></div></div></div></section>
+
+    <section className="feature-grid section"><article className="research-note nlp-note"><div className="note-ruler"><span>02</span><i></i><small>LOCAL DATA</small></div><div><Eyebrow>Bengali NLP / reported opportunity</Eyebrow><h3>Language is not a feature. It is the distribution moat.</h3><p>Sell speech, document, and support AI into banks, telecoms, schools, hospitals, media, and public agencies.</p><div className="note-meta"><span>DATA MOAT</span><b>Enterprise distribution</b></div></div></article><article className="research-note agri-note"><div className="note-ruler"><span>05–06</span><i></i><small>PRODUCTIVITY</small></div><div><Eyebrow>Industry AI / operational signal</Eyebrow><h3>Agritech and RMG win through institutional distribution.</h3><p>Use banks, telcos, cooperatives, agribusinesses, and anchor factories to turn productivity into adoption.</p><div className="note-meta"><span>OUTCOME PRICING</span><b>Anchor institutions</b></div></div></article><article className="research-note fintech-note"><div className="note-ruler"><span>03–04</span><i></i><small>TRUST STACK</small></div><div><Eyebrow>Fintech + cyber / demand signal</Eyebrow><h3>Fintech and cyber monetize the cost of mistrust.</h3><p>Fraud detection, KYC, credit, threat response, and compliance create measurable value for regulated buyers.</p><div className="note-meta"><span>RECURRING VALUE</span><b>Regulated buyers</b></div></div></article></section>
+
+    <section id="scenarios" className="section scenarios"><span className="side-note">04 / 2030 RANGE</span><div className="intro-split"><div><Eyebrow>Transparent scenarios, not forecasts</Eyebrow><h2>Model the upside. Underwrite the business without it.</h2></div><p><span className="scenario-stamp">Analytical scenario</span>The BIDA base estimate is USD 2.11B in 2025. Bear, Base, and Bull calculations make the assumptions visible.</p></div><div className="scenario-board"><article><small>DOMESTIC IT-SERVICES MARKET</small><strong>$3.10B–$4.43B</strong><p>2030 range under explicit Bear, Base, and Bull CAGRs.</p></article><div className="scenario-bars"><p><span>Bear <em>8.0% CAGR</em></span><i style={{width:"70%"}}></i><b>$3.10B</b></p><p><span>Base <em>11.8% CAGR</em></span><i style={{width:"83%"}}></i><b>$3.69B</b></p><p><span>Bull <em>16.0% CAGR</em></span><i style={{width:"100%"}}></i><b>$4.43B</b></p></div><article><small>ILLUSTRATIVE ECOSYSTEM JOBS</small><strong>1.51M–2.33M</strong><p>From Startup Bangladesh’s reported 1.2M baseline; not an audited employment forecast.</p></article></div><div className="shift"><span>Labor-only outsourcing</span><ChevronRight /><span>AI delivery</span><ChevronRight /><span>Vertical SaaS</span><ChevronRight /><b>Regional platforms</b></div></section>
+
+    <section id="policy" className="section policy"><span className="side-note">05 / POLICY + PLATFORM</span><Eyebrow>Government support can reduce early-stage friction</Eyebrow><h2>Policy helps the journey. It should not become the business model.</h2><div className="policy-alert"><span>Draft policy / due diligence</span><p>Treat sandboxes, compute, data exchange, and R&amp;D incentives as upside until enacted, funded, and implemented.</p></div><div className="policy-grid">{[["01","Startup Bangladesh","BDT 500 crore allocated in 2020 for equity, convertible debt, grants, co-investment, and fund-of-funds capability.","Validate ticket size, governance, and follow-on capacity."],["02","BHTPA / DEIED","28 parks, STPs, and incubation centers reported, with 100+ startups receiving one-year free incubation.","Validate site quality, access, and operating status."],["03","Export incentives","BIDA lists IT/ITES export incentives and hi-tech-park tax benefits for qualifying activity.","Verify current circulars, eligibility, and expiry dates."],["04","AI Policy Draft V2.0","Proposes sandboxes, AI Data Exchange, compute strategy, R&D incentives, and procurement pathways.","Draft policy is optionality—not committed cash flow."]].map(([num,title,body,note])=><article key={num}><b>{num}</b><h3>{title}</h3><p>{body}</p><em>{note}</em></article>)}</div></section>
+
+    <section className="section founder"><span className="side-note">06 / FOUNDER CASE</span><div><Eyebrow>Illustrative investor-ready company</Eyebrow><h2>A Bangla-first AI operations platform can compound from services into software.</h2><p>Start with high-frequency workflows in banking, garments, healthcare, universities, and government service centers. Prove measurable value with speech, documents, copilots, risk triage, and auditable automation.</p></div><div className="roadmap">{[["2026","Paid pilots","Show time saved, error reduction, and trusted data handling."],["2027","Productize","Turn repeatable work into Bangla-English modules with audit trails."],["2028","Export","Enter regional or diaspora markets through channels and design partners."],["2029–30","Compound","Build recurring software, managed outcomes, and proprietary evaluation data."]].map(([year,title,body])=><article key={year}><b>{year}</b><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section>
+
+    <section id="sources" className="section sources"><span className="side-note">07 / SOURCES</span><div className="source-intro"><Eyebrow>Evidence and disclosures</Eyebrow><h2>Built for inquiry, not hype.</h2><p>Reported figures retain their original source context. Analytical scenarios and ROI scores are labeled as such. Bangladesh’s National AI Policy 2026–2030 remains a draft as of 24 August 2026.</p><div><ShieldCheck size={18} /> Research and analysis only. Not personalized financial advice.</div></div><div className="source-list">{sourceLinks.map(([label,url],index)=><a key={url} href={url} target="_blank" rel="noreferrer"><span>{String(index+1).padStart(2,"0")}</span><b>{label}</b><ExternalLink size={15}/></a>)}</div></section>
+
+    <footer><div><img src={assets.logo} alt="" /><span><b>Bangladesh Tech &amp; AI</b><small>Delta Ledger investor map</small></span></div><p>Reference date: 24 August 2026 · Built from verified case-study sources</p><a href="#top">Back to top <ArrowUpRight size={15} /></a></footer>
+  </main>;
 }
