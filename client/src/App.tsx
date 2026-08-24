@@ -3,7 +3,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { Head } from "./components/Head";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import AdminPortfolio from "./pages/AdminPortfolio";
+import Ecosystem from "./pages/Ecosystem";
 import Home from "./pages/Home";
 
 function Router() {
@@ -11,6 +14,8 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/ecosystem"} component={Ecosystem} />
+      <Route path={"/admin/portfolio"} component={AdminPortfolio} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -31,6 +36,7 @@ function App() {
         // switchable
       >
         <TooltipProvider>
+          <Head />
           <Toaster />
           <Router />
         </TooltipProvider>

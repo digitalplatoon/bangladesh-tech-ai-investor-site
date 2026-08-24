@@ -1,0 +1,20 @@
+CREATE TABLE `portfolio_projects` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(140) NOT NULL,
+	`slug` varchar(160) NOT NULL,
+	`canonicalUrl` varchar(500),
+	`category` varchar(120) NOT NULL,
+	`marketScope` varchar(120) NOT NULL,
+	`status` enum('live','building','pilot','incubation','paused','archived') NOT NULL,
+	`shortDescription` text NOT NULL,
+	`proofText` text,
+	`evidenceUrl` varchar(500),
+	`sortOrder` int NOT NULL DEFAULT 0,
+	`isPublic` boolean NOT NULL DEFAULT true,
+	`featured` boolean NOT NULL DEFAULT false,
+	`verifiedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `portfolio_projects_id` PRIMARY KEY(`id`),
+	CONSTRAINT `portfolio_projects_slug_unique` UNIQUE(`slug`)
+);

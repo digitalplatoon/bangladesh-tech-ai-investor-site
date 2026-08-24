@@ -1,4 +1,4 @@
-import { double, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, double, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -67,3 +67,26 @@ export const policyMilestones = mysqlTable("policy_milestones", {
   sourceUrl: varchar("sourceUrl", { length: 500 }).notNull(),
   lastUpdated: timestamp("lastUpdated").notNull(),
 });
+
+/** Curated StartBD products shown in the public ecosystem portfolio. */
+export const portfolioProjects = mysqlTable("portfolio_projects", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 140 }).notNull(),
+  slug: varchar("slug", { length: 160 }).notNull().unique(),
+  canonicalUrl: varchar("canonicalUrl", { length: 500 }),
+  category: varchar("category", { length: 120 }).notNull(),
+  marketScope: varchar("marketScope", { length: 120 }).notNull(),
+  status: mysqlEnum("status", ["live", "building", "pilot", "incubation", "paused", "archived"]).notNull(),
+  shortDescription: text("shortDescription").notNull(),
+  proofText: text("proofText"),
+  evidenceUrl: varchar("evidenceUrl", { length: 500 }),
+  sortOrder: int("sortOrder").notNull().default(0),
+  isPublic: boolean("isPublic").notNull().default(true),
+  featured: boolean("featured").notNull().default(false),
+  verifiedAt: timestamp("verifiedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PortfolioProject = typeof portfolioProjects.$inferSelect;
+export type InsertPortfolioProject = typeof portfolioProjects.$inferInsert;

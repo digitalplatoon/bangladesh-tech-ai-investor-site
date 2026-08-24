@@ -3,6 +3,8 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, ChevronRight, CircleAlert, ExternalLink, Languages, Menu, Send, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
+import StartbdTeaser from "@/components/StartbdTeaser";
+import { Link } from "wouter";
 
 const assets = {
   hero: "/manus-storage/bangladesh-ai-delta-hero_25426ea7.png",
@@ -63,9 +65,11 @@ export default function Home() {
   return <main id="top">
     <header className="site-header">
       <a className="brand" href="#top"><img src={assets.logo} alt="Delta Ledger double-channel mark" /><span><b>Bangladesh</b> Tech &amp; AI <em>2030</em><small>DELTA LEDGER</small></span></a>
-      <nav className={menuOpen ? "open" : ""}>{[["Thesis","thesis"],["Signals","signals"],["Dashboard","dashboard"],["Sectors","sectors"],["ROI detail","roi-detail"],["Contact","contact"]].map(([label,id]) => <button key={id} onClick={() => go(id)}>{label}</button>)}</nav>
+      <nav className={menuOpen ? "open" : ""}>{[["Thesis","thesis"],["Signals","signals"],["Dashboard","dashboard"],["Sectors","sectors"],["ROI detail","roi-detail"],["Contact","contact"]].map(([label,id]) => <button key={id} onClick={() => go(id)}>{label}</button>)}<Link href="/ecosystem" onClick={() => setMenuOpen(false)}>Ecosystem</Link></nav>
       <div className="header-actions"><Button variant="ghost" className="lang-button" onClick={() => setBanglaFirst(!banglaFirst)}><Languages size={16} />{banglaFirst ? "EN first" : "বাংলা first"}</Button><Button className="source-button" onClick={() => go("sources")}>Sources <ArrowDownRight size={15} /></Button><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
     </header>
+
+    <StartbdTeaser />
 
     <section className="hero">
       <div className="hero-copy"><Eyebrow>Evidence-led investor map <em>•</em> 24 August 2026</Eyebrow><h1>{title}</h1><p className="hero-bn">{subtitle}</p><p className="hero-summary">The strongest thesis is not a frontier-model race. It is a trusted, cost-competitive delivery and product platform for South Asia and global services.</p><Button className="primary-button" onClick={() => go("thesis")}>Explore the thesis <ChevronRight size={18} /></Button><p className="caution"><CircleAlert size={15} /> Reported data, analytical scenarios, and draft policy are shown separately.</p></div>

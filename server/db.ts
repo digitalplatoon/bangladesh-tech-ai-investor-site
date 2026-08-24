@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertInvestorInquiry, InsertUser, investorInquiries, marketMetrics, policyMilestones, users } from "../drizzle/schema";
+import { InsertInvestorInquiry, InsertPortfolioProject, InsertUser, investorInquiries, marketMetrics, policyMilestones, portfolioProjects, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -110,4 +110,47 @@ export async function getMarketDashboardRecords() {
   ]);
 
   return { metrics, milestones };
+}
+
+export async function getPublicPortfolioProjects() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Portfolio data is temporarily unavailable");
+  }
+
+  return db
+    .select()
+    .from(portfolioProjects)
+    .where(eq(portfolioProjects.isPublic, true))
+    .orderBy(asc(portfolioProjects.sortOrder), asc(portfolioProjects.name));
+}
+
+export async function getAllPortfolioProjects() {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Portfolio data is temporarily unavailable");
+  }
+
+  return db
+    .select()
+    .from(portfolioProjects)
+    .orderBy(asc(portfolioProjects.sortOrder), asc(portfolioProjects.name));
+}
+
+export async function createPortfolioProject(project: InsertPortfolioProject) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Portfolio data is temporarily unavailable");
+  }
+
+  await db.insert(portfolioProjects).values(project);
+}
+
+export async function updatePortfolioProject(id: number, project: Partial<InsertPortfolioProject>) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Portfolio data is temporarily unavailable");
+  }
+
+  await db.update(portfolioProjects).set(project).where(eq(portfolioProjects.id, id));
 }

@@ -1,0 +1,24 @@
+# Project TODO
+
+- [x] Inspect all current investor-site pages, navigation, assets, and SEO metadata.
+- [x] Inventory every portfolio website currently shown, including its visible category, destination URL, and supporting claim.
+- [x] Compare the live portfolio against the business information supplied by the owner to identify possible additions, removals, consolidations, and corrections.
+- [x] Prepare a ranked content and information-architecture recommendation before altering public portfolio entries.
+- [x] Obtain owner approval for the proposed additions and removals before implementation.
+- [x] Implement the approved portfolio changes with responsive presentation, accessible links, and search-engine-visible metadata.
+- [x] Add or update focused Vitest coverage for any portfolio data or presentation logic changed during implementation.
+- [x] Verify the updated investor site visually at desktop and mobile breakpoints, then save a published checkpoint.
+- [x] Confirm the first eight StartBD ventures, their canonical product URLs, categories, and publication labels from the approved portfolio brief.
+- [x] Add a database-backed portfolio-project data model, migration, seed entries, and public/admin typed procedures.
+- [x] Build a responsive public `/ecosystem` route with filters, featured venture cards, status labels, and safe external links.
+- [x] Add an Ecosystem navigation entry and a concise StartBD operator-credibility block to the investor homepage.
+- [x] Build a protected owner portfolio-management route for creating, editing, publishing, archiving, and reordering entries.
+- [x] Add focused Vitest coverage for portfolio visibility, validation, and authorization.
+- [x] Verify public portfolio and owner workflows at desktop and mobile sizes, then create a published checkpoint.
+- [x] Add portfolio API failure tests for invalid slugs, non-HTTPS URLs, and insufficient descriptions before database persistence.
+- [x] Add a signed-in non-admin authorization test for portfolio management procedures.
+- [x] Add or preserve tests for any client-side portfolio presentation logic introduced by the public and owner routes.
+- [x] Add an Ecosystem link to the existing primary homepage navigation.
+- [x] Extract and test owner portfolio-editor helpers for draft normalization and safe publication input conversion.
+- [x] Verify the authenticated owner-management workflow and save the published checkpoint.
+- [x] Add server-rendered public route content, route-specific title and description metadata, canonical URLs, and noindex treatment for the owner workspace.

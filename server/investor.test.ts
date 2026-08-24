@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 
 const databaseMocks = vi.hoisted(() => ({
   createInvestorInquiry: vi.fn(),
+  createPortfolioProject: vi.fn(),
+  getAllPortfolioProjects: vi.fn(),
   getMarketDashboardRecords: vi.fn(async () => ({
     metrics: [
       { id: 1, metricKey: "ict_exports", label: "ICT-service exports", latestValue: 740.9, latestPeriod: "2025", previousValue: 405.1, previousPeriod: "2020", supportingValue: 82.9, evidenceState: "Reported evidence", note: null, sourceName: "World Bank WDI", sourceUrl: "https://data.worldbank.org/indicator/BX.GSR.CCIS.CD", lastUpdated: new Date("2026-08-24T00:00:00Z") },
@@ -9,6 +11,8 @@ const databaseMocks = vi.hoisted(() => ({
     ],
     milestones: [{ id: 1, milestoneDate: "2026-02-08", title: "Public consultation concluded", status: "Reported milestone", detail: "Responses are under review.", sourceUrl: "https://aipolicy.gov.bd/", lastUpdated: new Date("2026-08-24T00:00:00Z") }],
   })),
+  getPublicPortfolioProjects: vi.fn(),
+  updatePortfolioProject: vi.fn(),
 }));
 
 vi.mock("./db", () => databaseMocks);
