@@ -69,3 +69,5 @@ The wordmark combines a narrow editorial “Delta” monogram—two offset river
 - The double-channel Delta mark and compact wordmark are treated as a premium research-product cover system, not an incidental navigation icon.
 - Delta Blue signals reported evidence; teal and jute green signal operational/local intelligence; Signal Amber is reserved for analytical scenarios, draft policy, watchpoints, and due-diligence actions.
 - Sector stories are presented as extracted research notes with ranking logic and evidence labels rather than generic marketing cards.
+- The Delta Ledger mark now recurs at major research thresholds—the live brief and subsector diligence notes—to make the site read as a named institutional product.
+- Blue is used for reported evidence, teal/green for operational capability, and amber for analytical scenarios, funding comparability cautions, draft policy, and diligence action.
