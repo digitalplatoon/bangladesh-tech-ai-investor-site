@@ -22,3 +22,7 @@
 - [x] Extract and test owner portfolio-editor helpers for draft normalization and safe publication input conversion.
 - [x] Verify the authenticated owner-management workflow and save the published checkpoint.
 - [x] Add server-rendered public route content, route-specific title and description metadata, canonical URLs, and noindex treatment for the owner workspace.
+- [x] Inventory the dated macroeconomic, digital-adoption, AI-readiness, investment, and policy claims currently shown in the investor brief.
+- [x] Research current evidence from primary and reputable institutional sources, recording the publication date, metric definition, and source URL for each replacement claim.
+- [x] Revise the investor brief’s visible figures, evidence cards, sources, and explanatory copy using only validated current data.
+- [x] Test the updated source presentation and data narrative at desktop and mobile breakpoints, then save the published refresh checkpoint.
