@@ -3,33 +3,48 @@ import { ArrowLeft, ArrowUpRight, CircleDotDashed, Globe2, Layers3, MapPin, Spar
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { portfolioMatchesMarketScope, portfolioStatusLabels, type PortfolioFilter, type PortfolioStatus } from "@/lib/portfolioPresentation";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageToggle from "@/components/LanguageToggle";
 
-const filters: Array<{ value: PortfolioFilter; label: string }> = [
-  { value: "all", label: "All ventures" },
-  { value: "global", label: "Global AI" },
-  { value: "bangladesh", label: "Bangladesh infrastructure" },
-];
+const portfolioBangla: Record<string, { category?: string; description?: string; proof?: string }> = {
+  "Interior of AI": { category:"ডিজাইন AI", description:"বাড়ির মালিক, ডিজাইনার ও প্রপার্টি পেশাদারদের জন্য AI-চালিত রুম রিডিজাইন ও ইন্টেরিয়র ভিজ্যুয়ালাইজেশন।" },
+  "AgentsAI.tools": { category:"AI আবিষ্কার", description:"AI এজেন্ট, ফ্রেমওয়ার্ক, ব্যবহারক্ষেত্র ও স্ট্যাক নির্বাচনের জন্য ডিরেক্টরি ও সিদ্ধান্ত স্তর।" },
+  "CopyAI.tools": { category:"AI আবিষ্কার", description:"AI টুলের জন্য বাছাইকৃত ডিসকভারি গন্তব্য এবং সহায়ক কপি রাইটিং ও ওয়ার্কফ্লো বিকল্প।" },
+  "MedicalAI.tools": { category:"AI আবিষ্কার", description:"স্বাস্থ্যসেবা ও গবেষণা কর্মপ্রবাহের জন্য AI টুল আবিষ্কারের ডিরেক্টরি।" },
+  "SEO Copilot Pro": { category:"AI SaaS", description:"পারফরম্যান্স ও প্রকাশনা কর্মপ্রবাহের জন্য AI-সহায়ক অডিটিং ও পরিকল্পনা ওয়ার্কস্পেস।" },
+  "BanglaAgent": { category:"বাংলা AI", description:"স্থানীয় ভাষার ওয়ার্কফ্লো ও সার্ভিস ডেলিভারি সমর্থনে বাংলা-প্রথম AI এজেন্ট কনসেপ্ট।" },
+  "VisitBD.ai": { category:"পর্যটন ও আতিথেয়তা", description:"বাংলাদেশের গন্তব্য ও আতিথেয়তা পরিষেবার জন্য ডিজিটাল ডিস্ট্রিবিউশন স্তর।" },
+  "VisitBD": { category:"পর্যটন ও আতিথেয়তা", description:"বাংলাদেশের গন্তব্য ও আতিথেয়তা পরিষেবার জন্য ডিজিটাল ডিস্ট্রিবিউশন স্তর।" },
+  "Sylheti.com": { category:"পর্যটন, সেবা ও প্রবাস", description:"সিলেটের পর্যটন, স্থানীয় সেবা ও প্রবাসী সম্প্রদায়ের সংযোগকে কেন্দ্র করে প্ল্যাটফর্ম ধারণা।" },
+};
 
-function StatusBadge({ status }: { status: PortfolioStatus }) {
-  return <span className={`portfolio-status status-${status}`}><CircleDotDashed size={13} />{portfolioStatusLabels[status]}</span>;
+function displayScope(scope: string, bangla: boolean) { return !bangla ? scope : scope === "Global" ? "বৈশ্বিক" : scope === "Bangladesh" ? "বাংলাদেশ" : scope === "Bangladesh / Diaspora" ? "বাংলাদেশ / প্রবাস" : scope; }
+
+function StatusBadge({ status, bangla }: { status: PortfolioStatus; bangla: boolean }) {
+  const labels: Partial<Record<PortfolioStatus, string>> = { live:"লাইভ", building:"নির্মাণাধীন", pilot:"পাইলট", incubation:"ইনকিউবেশন", paused:"স্থগিত", archived:"আর্কাইভ" };
+  return <span className={`portfolio-status status-${status}`}><CircleDotDashed size={13} />{bangla ? labels[status] ?? portfolioStatusLabels[status] : portfolioStatusLabels[status]}</span>;
 }
 
 export default function Ecosystem() {
+  const { language } = useLanguage();
+  const bangla = language === "bn";
+  const tx = (en: string, bn: string) => bangla ? bn : en;
   const [filter, setFilter] = useState<PortfolioFilter>("all");
   const portfolioQuery = trpc.portfolio.list.useQuery();
   const projects = portfolioQuery.data ?? [];
+  const filters: Array<{ value: PortfolioFilter; en: string; bn: string }> = [{value:"all",en:"All ventures",bn:"সব উদ্যোগ"},{value:"global",en:"Global AI",bn:"বৈশ্বিক AI"},{value:"bangladesh",en:"Bangladesh infrastructure",bn:"বাংলাদেশ অবকাঠামো"}];
 
   useEffect(() => {
     const description = document.querySelector('meta[name="description"]');
     const originalTitle = document.title;
     const originalDescription = description?.getAttribute("content") ?? "";
-    document.title = "StartBD Ecosystem — Global AI & Bangladesh Digital Infrastructure";
-    description?.setAttribute("content", "StartBD Ecosystem: selected global AI products and Bangladesh digital-infrastructure ventures from the operator behind Bangladesh Tech & AI.");
+    document.title = tx("StartBD Ecosystem — Global AI & Bangladesh Digital Infrastructure", "StartBD ইকোসিস্টেম — বৈশ্বিক AI ও বাংলাদেশ ডিজিটাল অবকাঠামো");
+    description?.setAttribute("content", tx("StartBD Ecosystem: selected global AI products and Bangladesh digital-infrastructure ventures from the operator behind Bangladesh Tech & AI.", "StartBD ইকোসিস্টেম: Bangladesh Tech & AI-এর পরিচালকের নির্বাচিত বৈশ্বিক AI পণ্য এবং বাংলাদেশ ডিজিটাল অবকাঠামো উদ্যোগ।"));
     return () => {
       document.title = originalTitle;
       description?.setAttribute("content", originalDescription);
     };
-  }, []);
+  }, [bangla]);
 
   const filteredProjects = useMemo(
     () => projects.filter((project) => portfolioMatchesMarketScope(project.marketScope, filter)),
@@ -38,65 +53,66 @@ export default function Ecosystem() {
   const featuredProjects = useMemo(() => projects.filter((project) => project.featured).slice(0, 3), [projects]);
   const liveCount = projects.filter((project) => project.status === "live").length;
   const categoryCount = new Set(projects.map((project) => project.category)).size;
+  const projectCopy = (name: string) => portfolioBangla[name] ?? {};
 
   return (
-    <main className="ecosystem-page" id="top">
+    <main className="ecosystem-page" id="top" data-language={language}>
       <header className="ecosystem-header">
-        <Link href="/" className="ecosystem-brand"><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD</b> Ecosystem<small>OPERATING PORTFOLIO</small></span></Link>
-        <Link href="/" className="ecosystem-back"><ArrowLeft size={15} /> Bangladesh Tech &amp; AI brief</Link>
+        <Link href="/" className="ecosystem-brand"><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD</b> {tx("Ecosystem", "ইকোসিস্টেম")}<small>{tx("OPERATING PORTFOLIO", "অপারেটিং পোর্টফোলিও")}</small></span></Link>
+        <div className="ecosystem-header__actions"><LanguageToggle/><Link href="/" className="ecosystem-back"><ArrowLeft size={15} /> {tx("Bangladesh Tech & AI brief", "বাংলাদেশ Tech & AI ব্রিফ")}</Link></div>
       </header>
 
       <section className="ecosystem-hero">
         <div className="ecosystem-hero__copy">
-          <p className="ecosystem-kicker"><span></span>Curated operating portfolio / August 2026</p>
-          <h1>Build local intelligence.<br /><em>Earn global relevance.</em></h1>
-          <p className="ecosystem-hero__summary">StartBD connects global AI product experiments with Bangladesh digital-infrastructure ventures. Each entry is labelled by operating status so partners can distinguish a live product from a platform under construction.</p>
+          <p className="ecosystem-kicker"><span></span>{tx("Curated operating portfolio / August 2026", "বাছাইকৃত অপারেটিং পোর্টফোলিও / আগস্ট ২০২৬")}</p>
+          <h1>{tx("Build local intelligence.", "স্থানীয় বুদ্ধিমত্তা তৈরি করুন।")}<br /><em>{tx("Earn global relevance.", "বৈশ্বিক প্রাসঙ্গিকতা অর্জন করুন।")}</em></h1>
+          <p className="ecosystem-hero__summary">{tx("StartBD connects global AI product experiments with Bangladesh digital-infrastructure ventures. Each entry is labelled by operating status so partners can distinguish a live product from a platform under construction.", "StartBD বৈশ্বিক AI পণ্য পরীক্ষা এবং বাংলাদেশের ডিজিটাল অবকাঠামো উদ্যোগকে যুক্ত করে। প্রতিটি এন্ট্রিতে অপারেটিং অবস্থা উল্লেখ আছে, যাতে অংশীদাররা লাইভ পণ্য ও নির্মাণাধীন প্ল্যাটফর্মের পার্থক্য করতে পারেন।")}</p>
         </div>
-        <div className="ecosystem-hero__panel" aria-label="Portfolio overview">
-          <div className="ecosystem-panel__header"><span>01 / PORTFOLIO SIGNALS</span><Sparkles size={16} /></div>
+        <div className="ecosystem-hero__panel" aria-label={tx("Portfolio overview", "পোর্টফোলিও সংক্ষিপ্তসার")}>
+          <div className="ecosystem-panel__header"><span>01 / {tx("PORTFOLIO SIGNALS", "পোর্টফোলিও সংকেত")}</span><Sparkles size={16} /></div>
           <div className="ecosystem-stat-grid">
-            <article><strong>{projects.length || "–"}</strong><span>Selected ventures</span></article>
-            <article><strong>{liveCount || "–"}</strong><span>Live products</span></article>
-            <article><strong>{categoryCount || "–"}</strong><span>Portfolio categories</span></article>
+            <article><strong>{projects.length || "–"}</strong><span>{tx("Selected ventures", "বাছাইকৃত উদ্যোগ")}</span></article>
+            <article><strong>{liveCount || "–"}</strong><span>{tx("Live products", "লাইভ পণ্য")}</span></article>
+            <article><strong>{categoryCount || "–"}</strong><span>{tx("Portfolio categories", "পোর্টফোলিও বিভাগ")}</span></article>
           </div>
-          <p><i></i>Live links are shown only for destinations validated as publicly available. Building ventures remain visible without a public product link.</p>
+          <p><i></i>{tx("Live links are shown only for destinations validated as publicly available. Building ventures remain visible without a public product link.", "লাইভ লিংক শুধুমাত্র প্রকাশ্যে উপলব্ধ বলে যাচাইকৃত গন্তব্যের জন্য দেখানো হয়। নির্মাণাধীন উদ্যোগগুলো পাবলিক পণ্য লিংক ছাড়াই দৃশ্যমান থাকে।")}</p>
         </div>
       </section>
 
       <section className="ecosystem-featured" aria-labelledby="featured-heading">
-        <div className="ecosystem-section-heading"><div><p className="ecosystem-kicker"><span></span>Featured operator assets</p><h2 id="featured-heading">Three ventures that frame the portfolio.</h2></div><p>Selected for their role in the global-AI and Bangladesh-infrastructure tracks—not as comparable performance claims.</p></div>
-        {portfolioQuery.isLoading && <div className="portfolio-loading">Loading the curated venture catalogue…</div>}
-        {portfolioQuery.isError && <div className="portfolio-loading portfolio-loading--error">The catalogue is temporarily unavailable. Please return to the investor brief while this record is restored.</div>}
+        <div className="ecosystem-section-heading"><div><p className="ecosystem-kicker"><span></span>{tx("Featured operator assets", "নির্বাচিত অপারেটর সম্পদ")}</p><h2 id="featured-heading">{tx("Three ventures that frame the portfolio.", "পোর্টফোলিওকে সংজ্ঞায়িত করে এমন তিনটি উদ্যোগ।")}</h2></div><p>{tx("Selected for their role in the global-AI and Bangladesh-infrastructure tracks—not as comparable performance claims.", "বৈশ্বিক-AI ও বাংলাদেশ অবকাঠামো ট্র্যাকে ভূমিকার জন্য নির্বাচিত—তুলনামূলক পারফরম্যান্স দাবির জন্য নয়।")}</p></div>
+        {portfolioQuery.isLoading && <div className="portfolio-loading">{tx("Loading the curated venture catalogue…", "বাছাইকৃত উদ্যোগ তালিকা লোড হচ্ছে…")}</div>}
+        {portfolioQuery.isError && <div className="portfolio-loading portfolio-loading--error">{tx("The catalogue is temporarily unavailable. Please return to the investor brief while this record is restored.", "তালিকাটি সাময়িকভাবে অনুপলব্ধ। এই রেকর্ড পুনরুদ্ধার হওয়া পর্যন্ত বিনিয়োগকারী ব্রিফে ফিরে যান।")}</div>}
         {!portfolioQuery.isLoading && !portfolioQuery.isError && <div className="featured-project-grid">
-          {featuredProjects.map((project, index) => <article className={`featured-project featured-project--${index + 1}`} key={project.id}>
-            <div className="featured-project__top"><span>{String(index + 1).padStart(2, "0")}</span><StatusBadge status={project.status} /></div>
-            <div><p className="featured-project__category">{project.category} / {project.marketScope}</p><h3>{project.name}</h3><p>{project.shortDescription}</p></div>
-            {project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">Visit product <ArrowUpRight size={15} /></a> : <span className="featured-project__building">Portfolio record active <CircleDotDashed size={15} /></span>}
-          </article>)}
+          {featuredProjects.map((project, index) => { const copy = projectCopy(project.name); return <article className={`featured-project featured-project--${index + 1}`} key={project.id}>
+            <div className="featured-project__top"><span>{String(index + 1).padStart(2, "0")}</span><StatusBadge status={project.status} bangla={bangla} /></div>
+            <div><p className="featured-project__category">{bangla ? copy.category ?? project.category : project.category} / {displayScope(project.marketScope, bangla)}</p><h3>{project.name}</h3><p>{bangla ? copy.description ?? project.shortDescription : project.shortDescription}</p></div>
+            {project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">{tx("Visit product", "পণ্য দেখুন")} <ArrowUpRight size={15} /></a> : <span className="featured-project__building">{tx("Portfolio record active", "পোর্টফোলিও রেকর্ড সক্রিয়")} <CircleDotDashed size={15} /></span>}
+          </article>; })}
         </div>}
       </section>
 
       <section className="ecosystem-catalogue" aria-labelledby="catalogue-heading">
-        <div className="ecosystem-section-heading ecosystem-section-heading--catalogue"><div><p className="ecosystem-kicker"><span></span>All selected ventures</p><h2 id="catalogue-heading">A portfolio designed to keep context visible.</h2></div><div className="portfolio-filter" aria-label="Filter ventures by market scope">{filters.map((item) => <button type="button" key={item.value} className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{item.label}</button>)}</div></div>
+        <div className="ecosystem-section-heading ecosystem-section-heading--catalogue"><div><p className="ecosystem-kicker"><span></span>{tx("All selected ventures", "সব বাছাইকৃত উদ্যোগ")}</p><h2 id="catalogue-heading">{tx("A portfolio designed to keep context visible.", "প্রেক্ষাপট দৃশ্যমান রাখতে নির্মিত একটি পোর্টফোলিও।")}</h2></div><div className="portfolio-filter" aria-label={tx("Filter ventures by market scope", "বাজার পরিসর অনুযায়ী উদ্যোগ ফিল্টার করুন")}>{filters.map((item) => <button type="button" key={item.value} className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{tx(item.en, item.bn)}</button>)}</div></div>
         {!portfolioQuery.isLoading && !portfolioQuery.isError && <div className="portfolio-grid">
-          {filteredProjects.map((project) => <article className="portfolio-card" key={project.id}>
+          {filteredProjects.map((project) => { const copy = projectCopy(project.name); return <article className="portfolio-card" key={project.id}>
             <div className="portfolio-card__rule" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div className="portfolio-card__top"><StatusBadge status={project.status} /><span>{project.marketScope === "Global" ? <Globe2 size={15} /> : <MapPin size={15} />}{project.marketScope}</span></div>
-            <p className="portfolio-card__category">{project.category}</p>
+            <div className="portfolio-card__top"><StatusBadge status={project.status} bangla={bangla} /><span>{project.marketScope === "Global" ? <Globe2 size={15} /> : <MapPin size={15} />}{displayScope(project.marketScope, bangla)}</span></div>
+            <p className="portfolio-card__category">{bangla ? copy.category ?? project.category : project.category}</p>
             <h3>{project.name}</h3>
-            <p className="portfolio-card__description">{project.shortDescription}</p>
-            {project.proofText && <p className="portfolio-card__proof"><Layers3 size={14} />{project.proofText}</p>}
-            <div className="portfolio-card__footer">{project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">Open product <ArrowUpRight size={15} /></a> : <span>External link pending verification</span>}<b>#{String(project.sortOrder).padStart(2, "0")}</b></div>
-          </article>)}
+            <p className="portfolio-card__description">{bangla ? copy.description ?? project.shortDescription : project.shortDescription}</p>
+            {project.proofText && <p className="portfolio-card__proof"><Layers3 size={14} />{bangla ? copy.proof ?? "পোর্টফোলিও রেকর্ড নোট" : project.proofText}</p>}
+            <div className="portfolio-card__footer">{project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">{tx("Open product", "পণ্য খুলুন")} <ArrowUpRight size={15} /></a> : <span>{tx("External link pending verification", "বাহ্যিক লিংক যাচাইাধীন")}</span>}<b>#{String(project.sortOrder).padStart(2, "0")}</b></div>
+          </article>; })}
         </div>}
       </section>
 
       <section className="ecosystem-disclosure">
-        <div><p className="ecosystem-kicker"><span></span>Portfolio disclosure</p><h2>Operational status is a diligence signal.</h2></div>
-        <p>“Live” means that the catalogue contains a publicly available product destination reviewed for this release. “Building” means the venture is part of the StartBD operating portfolio but does not yet publish a validated product destination here. The portfolio intentionally avoids unverified customer, revenue, compliance, rating, review, or performance claims.</p>
+        <div><p className="ecosystem-kicker"><span></span>{tx("Portfolio disclosure", "পোর্টফোলিও প্রকাশ")}</p><h2>{tx("Operational status is a diligence signal.", "অপারেটিং অবস্থা একটি ডিউ-ডিলিজেন্স সংকেত।")}</h2></div>
+        <p>{tx("“Live” means that the catalogue contains a publicly available product destination reviewed for this release. “Building” means the venture is part of the StartBD operating portfolio but does not yet publish a validated product destination here. The portfolio intentionally avoids unverified customer, revenue, compliance, rating, review, or performance claims.", "“লাইভ” মানে এই রিলিজের জন্য পর্যালোচিত একটি প্রকাশ্য পণ্য গন্তব্য তালিকায় রয়েছে। “নির্মাণাধীন” মানে উদ্যোগটি StartBD অপারেটিং পোর্টফোলিওর অংশ, কিন্তু এখানে এখনও যাচাইকৃত পণ্য গন্তব্য প্রকাশ করেনি। পোর্টফোলিও ইচ্ছাকৃতভাবে অযাচাইকৃত গ্রাহক, রাজস্ব, কমপ্লায়েন্স, রেটিং, রিভিউ বা পারফরম্যান্স দাবি এড়িয়ে চলে।")}</p>
       </section>
 
-      <footer className="ecosystem-footer"><div><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD Ecosystem</b><small>Global AI + Bangladesh digital infrastructure</small></span></div><Link href="/">Return to Bangladesh Tech &amp; AI <ArrowUpRight size={15} /></Link></footer>
+      <footer className="ecosystem-footer"><div><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD {tx("Ecosystem", "ইকোসিস্টেম")}</b><small>{tx("Global AI + Bangladesh digital infrastructure", "বৈশ্বিক AI + বাংলাদেশ ডিজিটাল অবকাঠামো")}</small></span></div><Link href="/">{tx("Return to Bangladesh Tech & AI", "বাংলাদেশ Tech & AI-তে ফিরুন")} <ArrowUpRight size={15} /></Link></footer>
     </main>
   );
 }

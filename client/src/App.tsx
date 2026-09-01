@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { Head } from "./components/Head";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
 import AdminPortfolio from "./pages/AdminPortfolio";
 import Ecosystem from "./pages/Ecosystem";
 import Home from "./pages/Home";
@@ -35,11 +36,13 @@ function App() {
         defaultTheme="light"
         // switchable
       >
+        <LanguageProvider>
         <TooltipProvider>
           <Head />
           <Toaster />
           <Router />
         </TooltipProvider>
+        </LanguageProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
