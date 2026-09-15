@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { portfolioMatchesMarketScope, portfolioStatusLabels } from "./portfolioPresentation";
+import { formatPortfolioSourceCheck, portfolioMatchesMarketScope, portfolioStatusLabels } from "./portfolioPresentation";
 
 describe("portfolio presentation helpers", () => {
   it("keeps all ventures in the all-ventures view", () => {
@@ -18,5 +18,11 @@ describe("portfolio presentation helpers", () => {
     expect(portfolioStatusLabels.live).toBe("Live product");
     expect(portfolioStatusLabels.building).toBe("Building");
     expect(Object.keys(portfolioStatusLabels)).toHaveLength(6);
+  });
+
+  it("formats only valid public-source check dates", () => {
+    expect(formatPortfolioSourceCheck(new Date("2026-09-06T00:00:00.000Z"))).toBe("06 Sept 2026");
+    expect(formatPortfolioSourceCheck(null)).toBeNull();
+    expect(formatPortfolioSourceCheck("not-a-date")).toBeNull();
   });
 });

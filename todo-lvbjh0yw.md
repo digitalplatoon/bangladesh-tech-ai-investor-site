@@ -26,3 +26,10 @@
 - [x] Research current evidence from primary and reputable institutional sources, recording the publication date, metric definition, and source URL for each replacement claim.
 - [x] Revise the investor brief’s visible figures, evidence cards, sources, and explanatory copy using only validated current data.
 - [x] Test the updated source presentation and data narrative at desktop and mobile breakpoints, then save the published refresh checkpoint.
+- [x] Audit the eight published StartBD ventures and remaining AI-readiness evidence gaps against the current evidence standard.
+- [x] Retrieve and validate official Bangladesh-level Government AI Readiness data, or retain the generalized index treatment if the underlying country file remains inaccessible.
+- [x] Research current, owner-approved evidence sources for each published StartBD venture without fabricating performance or customer claims.
+- [x] Add a maintainable source-refresh record and refresh guidance for investor-brief and ecosystem evidence.
+- [x] Update public portfolio evidence treatment only where source-backed facts are available, preserving safe status labels and external-link controls.
+- [x] Add or update focused tests for source-refresh and evidence-presentation logic introduced by this continuation.
+- [x] Verify the continued evidence release at desktop and mobile breakpoints, then save the published checkpoint.

@@ -51,6 +51,17 @@ export function draftFromPortfolioRecord(project: PortfolioRecord): PortfolioDra
   };
 }
 
+export function formatPortfolioDateInput(verifiedAt: Date | null | undefined) {
+  if (!verifiedAt || Number.isNaN(verifiedAt.getTime())) return "";
+  return verifiedAt.toISOString().slice(0, 10);
+}
+
+export function parsePortfolioDateInput(value: string) {
+  if (!value) return null;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
 export function toPortfolioInput(draft: PortfolioDraft) {
   return {
     name: draft.name.trim(),

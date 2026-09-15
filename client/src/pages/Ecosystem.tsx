@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, CircleDotDashed, Globe2, Layers3, MapPin, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, CircleDotDashed, ExternalLink, Globe2, Layers3, MapPin, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
-import { portfolioMatchesMarketScope, portfolioStatusLabels, type PortfolioFilter, type PortfolioStatus } from "@/lib/portfolioPresentation";
+import { formatPortfolioSourceCheck, portfolioMatchesMarketScope, portfolioStatusLabels, type PortfolioFilter, type PortfolioStatus } from "@/lib/portfolioPresentation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
 
@@ -95,13 +95,14 @@ export default function Ecosystem() {
       <section className="ecosystem-catalogue" aria-labelledby="catalogue-heading">
         <div className="ecosystem-section-heading ecosystem-section-heading--catalogue"><div><p className="ecosystem-kicker"><span></span>{tx("All selected ventures", "সব বাছাইকৃত উদ্যোগ")}</p><h2 id="catalogue-heading">{tx("A portfolio designed to keep context visible.", "প্রেক্ষাপট দৃশ্যমান রাখতে নির্মিত একটি পোর্টফোলিও।")}</h2></div><div className="portfolio-filter" aria-label={tx("Filter ventures by market scope", "বাজার পরিসর অনুযায়ী উদ্যোগ ফিল্টার করুন")}>{filters.map((item) => <button type="button" key={item.value} className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{tx(item.en, item.bn)}</button>)}</div></div>
         {!portfolioQuery.isLoading && !portfolioQuery.isError && <div className="portfolio-grid">
-          {filteredProjects.map((project) => { const copy = projectCopy(project.name); return <article className="portfolio-card" key={project.id}>
+          {filteredProjects.map((project) => { const copy = projectCopy(project.name); const sourceCheck = formatPortfolioSourceCheck(project.verifiedAt); const distinctEvidenceUrl = project.evidenceUrl && project.evidenceUrl !== project.canonicalUrl; return <article className="portfolio-card" key={project.id}>
             <div className="portfolio-card__rule" aria-hidden="true"><i></i><i></i><i></i></div>
             <div className="portfolio-card__top"><StatusBadge status={project.status} bangla={bangla} /><span>{project.marketScope === "Global" ? <Globe2 size={15} /> : <MapPin size={15} />}{displayScope(project.marketScope, bangla)}</span></div>
             <p className="portfolio-card__category">{bangla ? copy.category ?? project.category : project.category}</p>
             <h3>{project.name}</h3>
             <p className="portfolio-card__description">{bangla ? copy.description ?? project.shortDescription : project.shortDescription}</p>
             {project.proofText && <p className="portfolio-card__proof"><Layers3 size={14} />{bangla ? copy.proof ?? "পোর্টফোলিও রেকর্ড নোট" : project.proofText}</p>}
+            {sourceCheck && <p className="portfolio-card__evidence"><BadgeCheck size={14} /><span>{tx("Public source checked", "পাবলিক উৎস যাচাই")}: <time>{sourceCheck}</time></span>{distinctEvidenceUrl && <a href={project.evidenceUrl!} target="_blank" rel="noreferrer">{tx("Evidence", "উৎস")} <ExternalLink size={12} /></a>}</p>}
             <div className="portfolio-card__footer">{project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">{tx("Open product", "পণ্য খুলুন")} <ArrowUpRight size={15} /></a> : <span>{tx("External link pending verification", "বাহ্যিক লিংক যাচাইাধীন")}</span>}<b>#{String(project.sortOrder).padStart(2, "0")}</b></div>
           </article>; })}
         </div>}

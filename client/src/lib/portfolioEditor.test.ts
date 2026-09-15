@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createEmptyPortfolioDraft, draftFromPortfolioRecord, toPortfolioInput } from "./portfolioEditor";
+import { createEmptyPortfolioDraft, draftFromPortfolioRecord, formatPortfolioDateInput, parsePortfolioDateInput, toPortfolioInput } from "./portfolioEditor";
 
 describe("portfolio editor helpers", () => {
   it("creates a building draft with safe publication defaults", () => {
@@ -52,5 +52,12 @@ describe("portfolio editor helpers", () => {
       evidenceUrl: null,
       proofText: null,
     });
+  });
+
+  it("round-trips the optional source-check date as a UTC calendar date", () => {
+    const parsed = parsePortfolioDateInput("2026-09-06");
+    expect(parsed?.toISOString()).toBe("2026-09-06T00:00:00.000Z");
+    expect(formatPortfolioDateInput(parsed)).toBe("2026-09-06");
+    expect(parsePortfolioDateInput("")).toBeNull();
   });
 });
