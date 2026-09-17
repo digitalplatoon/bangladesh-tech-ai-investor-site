@@ -80,6 +80,7 @@ export const portfolioProjects = mysqlTable("portfolio_projects", {
   shortDescription: text("shortDescription").notNull(),
   proofText: text("proofText"),
   evidenceUrl: varchar("evidenceUrl", { length: 500 }),
+  coverImageUrl: varchar("coverImageUrl", { length: 500 }),
   sortOrder: int("sortOrder").notNull().default(0),
   isPublic: boolean("isPublic").notNull().default(true),
   featured: boolean("featured").notNull().default(false),

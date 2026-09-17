@@ -8,6 +8,10 @@ import { z } from "zod";
 
 const portfolioStatusSchema = z.enum(["live", "building", "pilot", "incubation", "paused", "archived"]);
 const secureUrlSchema = z.string().url().max(500).refine((value) => value.startsWith("https://"), "Use an HTTPS URL");
+const portfolioCoverImageSchema = z.string().max(500).regex(
+  /^\/manus-storage\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:avif|gif|jpe?g|png|webp)$/,
+  "Use an uploaded /manus-storage image asset",
+);
 const portfolioProjectInput = z.object({
   name: z.string().trim().min(2).max(140),
   slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(160),
@@ -18,6 +22,7 @@ const portfolioProjectInput = z.object({
   shortDescription: z.string().trim().min(20).max(600),
   proofText: z.string().trim().max(600).nullable().optional(),
   evidenceUrl: secureUrlSchema.nullable().optional(),
+  coverImageUrl: portfolioCoverImageSchema.nullable().optional(),
   sortOrder: z.number().int().min(0).max(999),
   isPublic: z.boolean(),
   featured: z.boolean(),
@@ -68,6 +73,7 @@ export const appRouter = router({
         canonicalUrl: input.canonicalUrl ?? null,
         proofText: input.proofText ?? null,
         evidenceUrl: input.evidenceUrl ?? null,
+        coverImageUrl: input.coverImageUrl ?? null,
         verifiedAt: input.verifiedAt ?? null,
       });
       return { success: true } as const;
@@ -79,6 +85,7 @@ export const appRouter = router({
         canonicalUrl: project.canonicalUrl ?? null,
         proofText: project.proofText ?? null,
         evidenceUrl: project.evidenceUrl ?? null,
+        coverImageUrl: project.coverImageUrl ?? null,
         verifiedAt: project.verifiedAt ?? null,
       });
       return { success: true } as const;

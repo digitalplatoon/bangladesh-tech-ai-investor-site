@@ -33,3 +33,9 @@
 - [x] Update public portfolio evidence treatment only where source-backed facts are available, preserving safe status labels and external-link controls.
 - [x] Add or update focused tests for source-refresh and evidence-presentation logic introduced by this continuation.
 - [x] Verify the continued evidence release at desktop and mobile breakpoints, then save the published checkpoint.
+- [x] Identify candidate public URLs for BanglaAgent, VisitBD, and Sylheti.com and document evidence for owner confirmation.
+- [x] Record the owner's “complete now” direction as authorization to apply the two usable public destinations and source-attributed previews, while preserving ownership limitations.
+- [x] Capture and review source-attributed product previews where usable, deliberately excluding the inaccessible AgentsAI.tools and bare Sylheti.com captures in favour of honest visual-forthcoming fallbacks.
+- [x] Update approved venture links, source-check dates, and portfolio cards with validated visual assets while retaining conservative evidence standards.
+- [x] Add or update tests for portfolio visual and link-presentation logic introduced by this refresh.
+- [x] Verify the link and visual updates at desktop and mobile breakpoints, then save the published checkpoint.

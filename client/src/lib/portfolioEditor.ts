@@ -11,17 +11,19 @@ export type PortfolioDraft = {
   shortDescription: string;
   proofText: string;
   evidenceUrl: string;
+  coverImageUrl: string;
   sortOrder: number;
   isPublic: boolean;
   featured: boolean;
   verifiedAt: Date | null;
 };
 
-export type PortfolioRecord = Omit<PortfolioDraft, "canonicalUrl" | "proofText" | "evidenceUrl"> & {
+export type PortfolioRecord = Omit<PortfolioDraft, "canonicalUrl" | "proofText" | "evidenceUrl" | "coverImageUrl"> & {
   id: number;
   canonicalUrl: string | null;
   proofText: string | null;
   evidenceUrl: string | null;
+  coverImageUrl: string | null;
 };
 
 export function createEmptyPortfolioDraft(sortOrder: number): PortfolioDraft {
@@ -35,6 +37,7 @@ export function createEmptyPortfolioDraft(sortOrder: number): PortfolioDraft {
     shortDescription: "",
     proofText: "",
     evidenceUrl: "",
+    coverImageUrl: "",
     sortOrder,
     isPublic: true,
     featured: false,
@@ -48,6 +51,7 @@ export function draftFromPortfolioRecord(project: PortfolioRecord): PortfolioDra
     canonicalUrl: project.canonicalUrl ?? "",
     proofText: project.proofText ?? "",
     evidenceUrl: project.evidenceUrl ?? "",
+    coverImageUrl: project.coverImageUrl ?? "",
   };
 }
 
@@ -73,6 +77,7 @@ export function toPortfolioInput(draft: PortfolioDraft) {
     shortDescription: draft.shortDescription.trim(),
     proofText: draft.proofText.trim() || null,
     evidenceUrl: draft.evidenceUrl.trim() || null,
+    coverImageUrl: draft.coverImageUrl.trim() || null,
     sortOrder: Number(draft.sortOrder),
     isPublic: draft.isPublic,
     featured: draft.featured,

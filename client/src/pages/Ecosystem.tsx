@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BadgeCheck, CircleDotDashed, ExternalLink, Globe2, Layers3, MapPin, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, CircleDotDashed, ExternalLink, Globe2, ImageOff, Layers3, MapPin, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
-import { formatPortfolioSourceCheck, portfolioMatchesMarketScope, portfolioStatusLabels, type PortfolioFilter, type PortfolioStatus } from "@/lib/portfolioPresentation";
+import { formatPortfolioSourceCheck, getPortfolioVisualTreatment, portfolioMatchesMarketScope, portfolioStatusLabels, type PortfolioFilter, type PortfolioStatus } from "@/lib/portfolioPresentation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
 
@@ -75,7 +75,7 @@ export default function Ecosystem() {
             <article><strong>{liveCount || "–"}</strong><span>{tx("Live products", "লাইভ পণ্য")}</span></article>
             <article><strong>{categoryCount || "–"}</strong><span>{tx("Portfolio categories", "পোর্টফোলিও বিভাগ")}</span></article>
           </div>
-          <p><i></i>{tx("Live links are shown only for destinations validated as publicly available. Building ventures remain visible without a public product link.", "লাইভ লিংক শুধুমাত্র প্রকাশ্যে উপলব্ধ বলে যাচাইকৃত গন্তব্যের জন্য দেখানো হয়। নির্মাণাধীন উদ্যোগগুলো পাবলিক পণ্য লিংক ছাড়াই দৃশ্যমান থাকে।")}</p>
+          <p><i></i>{tx("Product actions are shown only for validated live destinations. Building ventures remain status-safe; an owner-authorized public page, where available, is labelled as a source page rather than a product action.", "পণ্য অ্যাকশন কেবল যাচাইকৃত লাইভ গন্তব্যের জন্য দেখানো হয়। নির্মাণাধীন উদ্যোগগুলো স্ট্যাটাস-নিরাপদ থাকে; প্রযোজ্য ক্ষেত্রে মালিক-অনুমোদিত পাবলিক পেজকে পণ্য অ্যাকশনের বদলে উৎস পৃষ্ঠা হিসেবে চিহ্নিত করা হয়।")}</p>
         </div>
       </section>
 
@@ -95,14 +95,18 @@ export default function Ecosystem() {
       <section className="ecosystem-catalogue" aria-labelledby="catalogue-heading">
         <div className="ecosystem-section-heading ecosystem-section-heading--catalogue"><div><p className="ecosystem-kicker"><span></span>{tx("All selected ventures", "সব বাছাইকৃত উদ্যোগ")}</p><h2 id="catalogue-heading">{tx("A portfolio designed to keep context visible.", "প্রেক্ষাপট দৃশ্যমান রাখতে নির্মিত একটি পোর্টফোলিও।")}</h2></div><div className="portfolio-filter" aria-label={tx("Filter ventures by market scope", "বাজার পরিসর অনুযায়ী উদ্যোগ ফিল্টার করুন")}>{filters.map((item) => <button type="button" key={item.value} className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{tx(item.en, item.bn)}</button>)}</div></div>
         {!portfolioQuery.isLoading && !portfolioQuery.isError && <div className="portfolio-grid">
-          {filteredProjects.map((project) => { const copy = projectCopy(project.name); const sourceCheck = formatPortfolioSourceCheck(project.verifiedAt); const distinctEvidenceUrl = project.evidenceUrl && project.evidenceUrl !== project.canonicalUrl; return <article className="portfolio-card" key={project.id}>
+          {filteredProjects.map((project) => { const copy = projectCopy(project.name); const sourceCheck = formatPortfolioSourceCheck(project.verifiedAt); const visualTreatment = getPortfolioVisualTreatment(project.coverImageUrl); const sourcePageUrl = project.evidenceUrl ?? (project.status !== "live" ? project.canonicalUrl : null); const shouldShowSourcePage = sourcePageUrl && (project.status !== "live" || sourcePageUrl !== project.canonicalUrl); return <article className="portfolio-card" key={project.id}>
             <div className="portfolio-card__rule" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div className={`portfolio-card__visual portfolio-card__visual--${visualTreatment}`}>
+              {visualTreatment === "source-preview" ? <img src={project.coverImageUrl!} alt={tx(`${project.name} public product page preview`, `${project.name} পাবলিক পণ্য পৃষ্ঠার প্রিভিউ`)} loading="lazy" /> : <div className="portfolio-card__visual-fallback"><ImageOff size={18} aria-hidden="true" /><span>{tx("Visual forthcoming", "ভিজ্যুয়াল শীঘ্রই")}</span><small>{project.name}</small></div>}
+            </div>
+            <p className="portfolio-card__visual-label">{visualTreatment === "source-preview" ? tx("Source-attributed product preview", "পাবলিক উৎস-ভিত্তিক পণ্য প্রিভিউ") : tx("No publishable source visual", "প্রকাশযোগ্য উৎস ভিজ্যুয়াল নেই")}</p>
             <div className="portfolio-card__top"><StatusBadge status={project.status} bangla={bangla} /><span>{project.marketScope === "Global" ? <Globe2 size={15} /> : <MapPin size={15} />}{displayScope(project.marketScope, bangla)}</span></div>
             <p className="portfolio-card__category">{bangla ? copy.category ?? project.category : project.category}</p>
             <h3>{project.name}</h3>
             <p className="portfolio-card__description">{bangla ? copy.description ?? project.shortDescription : project.shortDescription}</p>
             {project.proofText && <p className="portfolio-card__proof"><Layers3 size={14} />{bangla ? copy.proof ?? "পোর্টফোলিও রেকর্ড নোট" : project.proofText}</p>}
-            {sourceCheck && <p className="portfolio-card__evidence"><BadgeCheck size={14} /><span>{tx("Public source checked", "পাবলিক উৎস যাচাই")}: <time>{sourceCheck}</time></span>{distinctEvidenceUrl && <a href={project.evidenceUrl!} target="_blank" rel="noreferrer">{tx("Evidence", "উৎস")} <ExternalLink size={12} /></a>}</p>}
+            {sourceCheck && <p className="portfolio-card__evidence"><BadgeCheck size={14} /><span>{tx("Public source checked", "পাবলিক উৎস যাচাই")}: <time>{sourceCheck}</time></span>{shouldShowSourcePage && <a href={sourcePageUrl} target="_blank" rel="noreferrer">{tx("Source page", "উৎস পৃষ্ঠা")} <ExternalLink size={12} /></a>}</p>}
             <div className="portfolio-card__footer">{project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">{tx("Open product", "পণ্য খুলুন")} <ArrowUpRight size={15} /></a> : <span>{tx("External link pending verification", "বাহ্যিক লিংক যাচাইাধীন")}</span>}<b>#{String(project.sortOrder).padStart(2, "0")}</b></div>
           </article>; })}
         </div>}
@@ -110,7 +114,7 @@ export default function Ecosystem() {
 
       <section className="ecosystem-disclosure">
         <div><p className="ecosystem-kicker"><span></span>{tx("Portfolio disclosure", "পোর্টফোলিও প্রকাশ")}</p><h2>{tx("Operational status is a diligence signal.", "অপারেটিং অবস্থা একটি ডিউ-ডিলিজেন্স সংকেত।")}</h2></div>
-        <p>{tx("“Live” means that the catalogue contains a publicly available product destination reviewed for this release. “Building” means the venture is part of the StartBD operating portfolio but does not yet publish a validated product destination here. The portfolio intentionally avoids unverified customer, revenue, compliance, rating, review, or performance claims.", "“লাইভ” মানে এই রিলিজের জন্য পর্যালোচিত একটি প্রকাশ্য পণ্য গন্তব্য তালিকায় রয়েছে। “নির্মাণাধীন” মানে উদ্যোগটি StartBD অপারেটিং পোর্টফোলিওর অংশ, কিন্তু এখানে এখনও যাচাইকৃত পণ্য গন্তব্য প্রকাশ করেনি। পোর্টফোলিও ইচ্ছাকৃতভাবে অযাচাইকৃত গ্রাহক, রাজস্ব, কমপ্লায়েন্স, রেটিং, রিভিউ বা পারফরম্যান্স দাবি এড়িয়ে চলে।")}</p>
+        <p>{tx("“Live” means that the catalogue contains a publicly available product destination reviewed for this release. “Building” means the venture is part of the StartBD operating portfolio but does not yet publish a validated product destination here. Source-attributed previews are static public-page captures, not independent proof of StartBD ownership, customer traction, booking availability, product quality, or commercial performance. The portfolio intentionally avoids unverified customer, revenue, compliance, rating, review, or performance claims.", "“লাইভ” মানে এই রিলিজের জন্য পর্যালোচিত একটি প্রকাশ্য পণ্য গন্তব্য তালিকায় রয়েছে। “নির্মাণাধীন” মানে উদ্যোগটি StartBD অপারেটিং পোর্টফোলিওর অংশ, কিন্তু এখানে এখনও যাচাইকৃত পণ্য গন্তব্য প্রকাশ করেনি। পাবলিক উৎস-ভিত্তিক প্রিভিউ হলো স্থির পেজ ক্যাপচার; এগুলো StartBD মালিকানা, গ্রাহক আকর্ষণ, বুকিং প্রাপ্যতা, পণ্যের মান বা বাণিজ্যিক কর্মদক্ষতার স্বতন্ত্র প্রমাণ নয়। পোর্টফোলিও ইচ্ছাকৃতভাবে অযাচাইকৃত গ্রাহক, রাজস্ব, কমপ্লায়েন্স, রেটিং, রিভিউ বা পারফরম্যান্স দাবি এড়িয়ে চলে।")}</p>
       </section>
 
       <footer className="ecosystem-footer"><div><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD {tx("Ecosystem", "ইকোসিস্টেম")}</b><small>{tx("Global AI + Bangladesh digital infrastructure", "বৈশ্বিক AI + বাংলাদেশ ডিজিটাল অবকাঠামো")}</small></span></div><Link href="/">{tx("Return to Bangladesh Tech & AI", "বাংলাদেশ Tech & AI-তে ফিরুন")} <ArrowUpRight size={15} /></Link></footer>

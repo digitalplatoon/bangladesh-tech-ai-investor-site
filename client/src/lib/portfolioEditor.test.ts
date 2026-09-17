@@ -24,6 +24,7 @@ describe("portfolio editor helpers", () => {
       shortDescription: "Digital destination layer for Bangladesh tourism discovery and hospitality connections.",
       proofText: null,
       evidenceUrl: null,
+      coverImageUrl: null,
       sortOrder: 7,
       isPublic: true,
       featured: false,
@@ -33,6 +34,7 @@ describe("portfolio editor helpers", () => {
     expect(draft.canonicalUrl).toBe("");
     expect(draft.proofText).toBe("");
     expect(draft.evidenceUrl).toBe("");
+    expect(draft.coverImageUrl).toBe("");
   });
 
   it("trims text, lowercases slugs, and converts empty optional URLs to null", () => {
@@ -51,7 +53,21 @@ describe("portfolio editor helpers", () => {
       canonicalUrl: null,
       evidenceUrl: null,
       proofText: null,
+      coverImageUrl: null,
     });
+  });
+
+  it("trims a source-attributed preview asset path", () => {
+    const input = toPortfolioInput({
+      ...createEmptyPortfolioDraft(4),
+      name: "BanglaAgent",
+      slug: "bangla-agent",
+      category: "Bangla AI",
+      shortDescription: "Bangla-first AI agent concept for local-language workflows and service delivery.",
+      coverImageUrl: "  /manus-storage/bangla-agent_817dad1f.webp  ",
+    });
+
+    expect(input.coverImageUrl).toBe("/manus-storage/bangla-agent_817dad1f.webp");
   });
 
   it("round-trips the optional source-check date as a UTC calendar date", () => {

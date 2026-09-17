@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPortfolioSourceCheck, portfolioMatchesMarketScope, portfolioStatusLabels } from "./portfolioPresentation";
+import { formatPortfolioSourceCheck, getPortfolioVisualTreatment, portfolioMatchesMarketScope, portfolioStatusLabels } from "./portfolioPresentation";
 
 describe("portfolio presentation helpers", () => {
   it("keeps all ventures in the all-ventures view", () => {
@@ -24,5 +24,11 @@ describe("portfolio presentation helpers", () => {
     expect(formatPortfolioSourceCheck(new Date("2026-09-06T00:00:00.000Z"))).toBe("06 Sept 2026");
     expect(formatPortfolioSourceCheck(null)).toBeNull();
     expect(formatPortfolioSourceCheck("not-a-date")).toBeNull();
+  });
+
+  it("uses source previews only for safe uploaded image paths", () => {
+    expect(getPortfolioVisualTreatment("/manus-storage/visitbd_fd56df6d.webp")).toBe("source-preview");
+    expect(getPortfolioVisualTreatment("https://visitbd.org/hero.webp")).toBe("forthcoming");
+    expect(getPortfolioVisualTreatment(null)).toBe("forthcoming");
   });
 });

@@ -17,6 +17,7 @@ const databaseMocks = vi.hoisted(() => ({
       shortDescription: "AI-powered room redesign and interior visualisation for global customers.",
       proofText: "Public product link verified.",
       evidenceUrl: "https://interiorofai.com",
+      coverImageUrl: "/manus-storage/interior-of-ai_fb144210.webp",
       sortOrder: 1,
       isPublic: true,
       featured: true,
@@ -87,6 +88,7 @@ const createInput = {
   shortDescription: "Bangla-first AI agent concept for local-language workflows and service delivery.",
   proofText: "Building toward Bangla-aware business and public-service workflows.",
   evidenceUrl: null,
+  coverImageUrl: null,
   sortOrder: 6,
   isPublic: true,
   featured: false,
@@ -122,6 +124,7 @@ describe("portfolio API", () => {
     expect(databaseMocks.createPortfolioProject).toHaveBeenCalledWith(expect.objectContaining({
       name: "BanglaAgent",
       canonicalUrl: null,
+      coverImageUrl: null,
       status: "building",
       isPublic: true,
     }));
@@ -144,6 +147,7 @@ describe("portfolio API", () => {
 
     await expect(caller.portfolio.create({ ...createInput, slug: "Invalid slug" })).rejects.toBeDefined();
     await expect(caller.portfolio.create({ ...createInput, canonicalUrl: "http://example.com" })).rejects.toBeDefined();
+    await expect(caller.portfolio.create({ ...createInput, coverImageUrl: "https://example.com/preview.webp" })).rejects.toBeDefined();
     await expect(caller.portfolio.create({ ...createInput, shortDescription: "Too short" })).rejects.toBeDefined();
     await expect(caller.portfolio.create({ ...createInput, status: "live", canonicalUrl: null })).rejects.toBeDefined();
 
