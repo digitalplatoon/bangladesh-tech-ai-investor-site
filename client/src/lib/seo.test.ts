@@ -15,4 +15,9 @@ describe("homepage SEO safeguards", () => {
     expect(homeSource.match(/<img\b/g)).toHaveLength(homeSource.match(/\balt=/g)?.length ?? 0);
     expect(homeSource).not.toContain('<img src={assets.logo} alt=""');
   });
+
+  it("uses the source-based 3D Bangladesh map as the hero visual", () => {
+    expect(homeSource).toContain('hero: "/manus-storage/bangladesh-map-3d_3c60f287.png"');
+    expect(homeSource).toContain("3D relief map of Bangladesh with connected AI data nodes");
+  });
 });

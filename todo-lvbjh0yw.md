@@ -40,3 +40,4 @@
 - [x] Add or update tests for portfolio visual and link-presentation logic introduced by this refresh.
 - [x] Verify the link and visual updates at desktop and mobile breakpoints, then save the published checkpoint.
 - [x] Add focused root-page meta keywords within the requested quantity limit and complete all homepage image alt text.
+- [x] Replace the stale homepage hero target with a source-based 3D Bangladesh map image, update bilingual alt text, verify the result, and save a checkpoint.

@@ -21,3 +21,7 @@ Seven reviewed source-page previews were resized to **1200 × 900 WebP** with a 
 ## Release QA
 
 The public `/ecosystem` route was reviewed at **1440 × 1000** and **390 × 844** viewports on 18 September 2026. Six source-attributed previews render within responsive 4:3 card frames; the two unavailable visuals render the designed `Visual forthcoming` state without a broken-image control. Server-rendered HTML includes the BanglaAgent and VisitBD source-page URLs, six storage-backed preview references, and two visual-forthcoming fallbacks.
+
+## Homepage hero replacement
+
+The homepage hero now uses `/manus-storage/bangladesh-map-3d_3c60f287.png`, a deterministic 3D relief rendering built from the Bangladesh country feature in [Natural Earth 10m Admin 0 countries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/). The source distribution is [CC0-licensed GeoJSON](https://github.com/martynafford/natural-earth-geojson), and the page uses descriptive bilingual alt text. The map is a visual asset, not a claim about current administrative or disputed boundaries; Natural Earth’s de facto-boundary disclaimer remains applicable.
