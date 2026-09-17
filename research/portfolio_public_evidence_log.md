@@ -1,6 +1,6 @@
 # Public Evidence Log — StartBD Ecosystem Continuation
 
-**Reference date:** 18 September 2026  
+**Reference date:** 18 September 2026
 **Evidence standard:** Source-visible product positioning only. The entries below are not independent audits of traction, quality, customer outcomes, security, regulatory status, or commercial performance.
 
 | Venture / source | Source-checked date | Supported public positioning | Publication treatment |

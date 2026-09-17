@@ -39,3 +39,4 @@
 - [x] Update approved venture links, source-check dates, and portfolio cards with validated visual assets while retaining conservative evidence standards.
 - [x] Add or update tests for portfolio visual and link-presentation logic introduced by this refresh.
 - [x] Verify the link and visual updates at desktop and mobile breakpoints, then save the published checkpoint.
+- [x] Add focused root-page meta keywords within the requested quantity limit and complete all homepage image alt text.

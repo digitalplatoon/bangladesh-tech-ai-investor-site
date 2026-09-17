@@ -11,6 +11,7 @@ import type { HeadMeta } from "../../client/src/ssr/prefetch";
 
 const canonicalOrigin = process.env.CANONICAL_ORIGIN ?? "https://bdtechai2030-d7t9xt5k.manus.space";
 const siteName = process.env.SITE_NAME ?? "Bangladesh Tech & AI";
+const siteKeywords = "Bangladesh AI investment, Bangladesh technology, Bengali NLP, AI-enabled ITES, fintech AI, agritech AI";
 const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 function headTags(head: HeadMeta) {
   const title = escapeHtml(head.title);
@@ -19,6 +20,7 @@ function headTags(head: HeadMeta) {
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
+    `<meta name="keywords" content="${siteKeywords}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
