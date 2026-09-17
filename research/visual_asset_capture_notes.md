@@ -25,3 +25,9 @@ The public `/ecosystem` route was reviewed at **1440 × 1000** and **390 × 844*
 ## Homepage hero replacement
 
 The homepage hero now uses `/manus-storage/bangladesh-map-3d_3c60f287.png`, a deterministic 3D relief rendering built from the Bangladesh country feature in [Natural Earth 10m Admin 0 countries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/). The source distribution is [CC0-licensed GeoJSON](https://github.com/martynafford/natural-earth-geojson), and the page uses descriptive bilingual alt text. The map is a visual asset, not a claim about current administrative or disputed boundaries; Natural Earth’s de facto-boundary disclaimer remains applicable.
+
+The hero’s existing three topic markers are now joined by subtle, reduced-motion-safe SVG flow lines. The lines communicate the site’s conceptual data-flow narrative only; they do not represent verified network routes, physical links, or commercial coverage. A concise bilingual Natural Earth / CC0 disclosure now appears in the homepage Sources section.
+
+## Ecosystem regional-infrastructure map
+
+The `/ecosystem` route now uses `/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png`, another deterministic rendering from the same Natural Earth CC0 Bangladesh boundary. It depicts Dhaka, Chattogram, Sylhet, Rajshahi, and Khulna as an **illustrative strategic working lens**. The adjoining bilingual copy, legend, figure caption, and alt text expressly state that it is not a facility census, operating footprint, or ownership claim.

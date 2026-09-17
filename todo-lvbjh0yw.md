@@ -41,3 +41,6 @@
 - [x] Verify the link and visual updates at desktop and mobile breakpoints, then save the published checkpoint.
 - [x] Add focused root-page meta keywords within the requested quantity limit and complete all homepage image alt text.
 - [x] Replace the stale homepage hero target with a source-based 3D Bangladesh map image, update bilingual alt text, verify the result, and save a checkpoint.
+- [x] Add reduced-motion-safe animated connections between the existing homepage map nodes.
+- [x] Add concise bilingual Natural Earth / CC0 map-source attribution to the homepage Sources section.
+- [x] Add and verify a source-based, clearly illustrative Bangladesh regional-infrastructure map on the Ecosystem page, then save a checkpoint.

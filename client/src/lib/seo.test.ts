@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const homeSource = readFileSync(new URL("../pages/Home.tsx", import.meta.url), "utf8");
+const ecosystemSource = readFileSync(new URL("../pages/Ecosystem.tsx", import.meta.url), "utf8");
 const viteSource = readFileSync(new URL("../../../server/_core/vite.ts", import.meta.url), "utf8");
 
 describe("homepage SEO safeguards", () => {
@@ -19,5 +20,12 @@ describe("homepage SEO safeguards", () => {
   it("uses the source-based 3D Bangladesh map as the hero visual", () => {
     expect(homeSource).toContain('hero: "/manus-storage/bangladesh-map-3d_3c60f287.png"');
     expect(homeSource).toContain("3D relief map of Bangladesh with connected AI data nodes");
+  });
+
+  it("keeps map motion and attribution visible in the source-controlled UI", () => {
+    expect(homeSource).toContain('className="hero-network"');
+    expect(homeSource).toContain("Natural Earth 10m Admin 0 Countries");
+    expect(ecosystemSource).toContain('/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png');
+    expect(ecosystemSource).toContain("Illustrative strategic lens");
   });
 });

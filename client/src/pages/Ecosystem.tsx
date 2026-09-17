@@ -92,6 +92,17 @@ export default function Ecosystem() {
         </div>}
       </section>
 
+      <section className="ecosystem-regional-map" aria-labelledby="regional-map-heading">
+        <div className="ecosystem-regional-map__copy">
+          <p className="ecosystem-kicker"><span></span>{tx("Regional infrastructure lens", "আঞ্চলিক অবকাঠামো লেন্স")}</p>
+          <h2 id="regional-map-heading">{tx("Infrastructure follows a few connected corridors.", "অবকাঠামো কয়েকটি সংযুক্ত করিডর অনুসরণ করে।")}</h2>
+          <p>{tx("This working visual frames five Bangladesh nodes for operator discussion: Dhaka as the coordination core, with Chattogram, Sylhet, Rajshahi, and Khulna as regional connection points.", "এই কাজের ভিজ্যুয়ালটি অপারেটর আলোচনার জন্য বাংলাদেশের পাঁচটি নোড দেখায়: সমন্বয় কেন্দ্র হিসেবে ঢাকা এবং আঞ্চলিক সংযোগ বিন্দু হিসেবে চট্টগ্রাম, সিলেট, রাজশাহী ও খুলনা।")}</p>
+          <div className="regional-map-legend"><span><i></i>{tx("Coordination core", "সমন্বয় কেন্দ্র")}</span><span><i></i>{tx("Regional connection point", "আঞ্চলিক সংযোগ বিন্দু")}</span></div>
+          <p className="regional-map-note">{tx("Illustrative strategic lens—not a current facility census, operating footprint, or ownership claim.", "দৃষ্টান্তমূলক কৌশলগত লেন্স—বর্তমান স্থাপনা গণনা, পরিচালনাগত উপস্থিতি বা মালিকানা দাবি নয়।")}</p>
+        </div>
+        <figure className="ecosystem-regional-map__figure"><img src="/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png" alt={tx("Illustrative 3D Bangladesh map connecting Dhaka, Chattogram, Sylhet, Rajshahi, and Khulna", "ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী ও খুলনাকে সংযুক্ত করা দৃষ্টান্তমূলক 3D বাংলাদেশ মানচিত্র")} /><figcaption>{tx("Map base: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON. Nodes are a strategic working lens.", "মানচিত্রের ভিত্তি: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON। নোডগুলো কৌশলগত কাজের লেন্স।")}</figcaption></figure>
+      </section>
+
       <section className="ecosystem-catalogue" aria-labelledby="catalogue-heading">
         <div className="ecosystem-section-heading ecosystem-section-heading--catalogue"><div><p className="ecosystem-kicker"><span></span>{tx("All selected ventures", "সব বাছাইকৃত উদ্যোগ")}</p><h2 id="catalogue-heading">{tx("A portfolio designed to keep context visible.", "প্রেক্ষাপট দৃশ্যমান রাখতে নির্মিত একটি পোর্টফোলিও।")}</h2></div><div className="portfolio-filter" aria-label={tx("Filter ventures by market scope", "বাজার পরিসর অনুযায়ী উদ্যোগ ফিল্টার করুন")}>{filters.map((item) => <button type="button" key={item.value} className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{tx(item.en, item.bn)}</button>)}</div></div>
         {!portfolioQuery.isLoading && !portfolioQuery.isError && <div className="portfolio-grid">
