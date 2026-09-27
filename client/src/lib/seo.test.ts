@@ -35,4 +35,19 @@ describe("homepage SEO safeguards", () => {
     expect(ecosystemSource).toContain("aria-pressed={selectedRegionalNode === node.id}");
     expect(ecosystemSource).toContain("Hover or focus a node for context.");
   });
+
+  it("provides a touch-friendly reset and selected connector emphasis", () => {
+    expect(ecosystemSource).toContain('className="regional-map-reset"');
+    expect(ecosystemSource).toContain("Reset map selection");
+    expect(ecosystemSource).toContain("setSelectedRegionalNode(null)");
+    expect(ecosystemSource).toContain("className={`regional-map-connector");
+    expect(ecosystemSource).toContain("is-emphasized");
+  });
+
+  it("exposes filter state and map selection changes semantically", () => {
+    expect(ecosystemSource).toContain('role="group" aria-label={tx("Filter ventures by market scope"');
+    expect(ecosystemSource).toContain("aria-pressed={filter === item.value}");
+    expect(ecosystemSource).toContain('className="regional-map-status" aria-live="polite"');
+    expect(ecosystemSource).toContain("No regional node selected.");
+  });
 });
