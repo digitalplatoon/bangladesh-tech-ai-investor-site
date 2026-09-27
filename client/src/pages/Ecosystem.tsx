@@ -120,6 +120,14 @@ export default function Ecosystem() {
           <p className="regional-map-status" aria-live="polite">{selectedNode ? tx(`${selectedNode.name} selected — ${selectedNode.role}.`, `${selectedNode.bn} নির্বাচিত — ${selectedNode.roleBn}।`) : tx("No regional node selected.", "কোনো আঞ্চলিক নোড নির্বাচিত নয়।")}</p>
           <figcaption>{tx("Hover or focus a node for context. Map base: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON. Nodes are a strategic working lens.", "প্রেক্ষাপট দেখতে নোডের ওপর হোভার করুন বা ফোকাস করুন। মানচিত্রের ভিত্তি: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON। নোডগুলো কৌশলগত কাজের লেন্স।")}</figcaption>
         </figure>
+        <section className={`regional-map-summary ${selectedNode ? "has-selection" : ""}`} aria-labelledby="regional-map-summary-heading" aria-live="polite">
+          <div className="regional-map-summary__label"><span></span>{tx("Selected node brief", "নির্বাচিত নোড ব্রিফ")}</div>
+          <div className="regional-map-summary__body">
+            <div><h3 id="regional-map-summary-heading">{selectedNode ? tx(selectedNode.name, selectedNode.bn) : tx("Choose a regional node", "একটি আঞ্চলিক নোড বেছে নিন")}</h3><p>{selectedNode ? tx(selectedNode.role, selectedNode.roleBn) : tx("Select a node above to see its operating context.", "অপারেটিং প্রেক্ষাপট দেখতে উপরের একটি নোড নির্বাচন করুন।")}</p></div>
+            <p className="regional-map-summary__detail">{selectedNode ? tx(selectedNode.detail, selectedNode.detailBn) : tx("The map is an illustrative strategic lens, not a current facility census or ownership claim.", "মানচিত্রটি একটি দৃষ্টান্তমূলক কৌশলগত লেন্স; এটি বর্তমান স্থাপনা গণনা বা মালিকানা দাবি নয়।")}</p>
+            <span className="regional-map-summary__tag">{tx("Illustrative lens", "দৃষ্টান্তমূলক লেন্স")}</span>
+          </div>
+        </section>
       </section>
 
       <section className="ecosystem-catalogue" aria-labelledby="catalogue-heading">

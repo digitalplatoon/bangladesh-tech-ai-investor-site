@@ -46,3 +46,4 @@
 - [x] Add and verify a source-based, clearly illustrative Bangladesh regional-infrastructure map on the Ecosystem page, then save a checkpoint.
 - [x] Add bilingual hover/focus labels and keyboard-accessible selection states for all five Ecosystem regional map nodes, verify responsive rendering, and save a checkpoint.
 - [x] Audit the Ecosystem page for additional UI and accessibility gaps; add semantic filter pressed states, a live regional-map selection announcement, and verify responsive presentation.
+- [x] Add a bilingual, accessible summary panel below the Ecosystem regional map with selected-node details and a clear empty state; verify tests, build, SSR, and mobile layout.

@@ -50,4 +50,12 @@ describe("homepage SEO safeguards", () => {
     expect(ecosystemSource).toContain('className="regional-map-status" aria-live="polite"');
     expect(ecosystemSource).toContain("No regional node selected.");
   });
+
+  it("provides a live summary panel for the selected regional node", () => {
+    expect(ecosystemSource).toContain("regional-map-summary");
+    expect(ecosystemSource).toContain('aria-labelledby="regional-map-summary-heading" aria-live="polite"');
+    expect(ecosystemSource).toContain("Selected node brief");
+    expect(ecosystemSource).toContain("Choose a regional node");
+    expect(ecosystemSource).toContain("Illustrative lens");
+  });
 });
