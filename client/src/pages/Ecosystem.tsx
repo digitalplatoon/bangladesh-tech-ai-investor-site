@@ -20,6 +20,14 @@ const portfolioBangla: Record<string, { category?: string; description?: string;
 
 function displayScope(scope: string, bangla: boolean) { return !bangla ? scope : scope === "Global" ? "বৈশ্বিক" : scope === "Bangladesh" ? "বাংলাদেশ" : scope === "Bangladesh / Diaspora" ? "বাংলাদেশ / প্রবাস" : scope; }
 
+const regionalNodes = [
+  { id: "dhaka", name: "Dhaka", bn: "ঢাকা", role: "Coordination core", roleBn: "সমন্বয় কেন্দ্র", detail: "Operator, talent, capital, and policy connections.", detailBn: "অপারেটর, প্রতিভা, পুঁজি ও নীতি সংযোগের কেন্দ্র।", left: "52%", top: "45%" },
+  { id: "chattogram", name: "Chattogram", bn: "চট্টগ্রাম", role: "Regional connection", roleBn: "আঞ্চলিক সংযোগ", detail: "Trade, logistics, and coastal growth corridor.", detailBn: "বাণিজ্য, লজিস্টিকস ও উপকূলীয় প্রবৃদ্ধির করিডর।", left: "73%", top: "65%" },
+  { id: "sylhet", name: "Sylhet", bn: "সিলেট", role: "Regional connection", roleBn: "আঞ্চলিক সংযোগ", detail: "Diaspora, tourism, and local-language opportunity lens.", detailBn: "প্রবাস, পর্যটন ও স্থানীয় ভাষার সুযোগের লেন্স।", left: "74%", top: "29%" },
+  { id: "rajshahi", name: "Rajshahi", bn: "রাজশাহী", role: "Regional connection", roleBn: "আঞ্চলিক সংযোগ", detail: "Education, agriculture, and distributed talent lens.", detailBn: "শিক্ষা, কৃষি ও বিতরণকৃত প্রতিভার লেন্স।", left: "23%", top: "36%" },
+  { id: "khulna", name: "Khulna", bn: "খুলনা", role: "Regional connection", roleBn: "আঞ্চলিক সংযোগ", detail: "Industrial, climate, and southwest connection lens.", detailBn: "শিল্প, জলবায়ু ও দক্ষিণ-পশ্চিম সংযোগের লেন্স।", left: "42%", top: "58%" },
+] as const;
+
 function StatusBadge({ status, bangla }: { status: PortfolioStatus; bangla: boolean }) {
   const labels: Partial<Record<PortfolioStatus, string>> = { live:"লাইভ", building:"নির্মাণাধীন", pilot:"পাইলট", incubation:"ইনকিউবেশন", paused:"স্থগিত", archived:"আর্কাইভ" };
   return <span className={`portfolio-status status-${status}`}><CircleDotDashed size={13} />{bangla ? labels[status] ?? portfolioStatusLabels[status] : portfolioStatusLabels[status]}</span>;
@@ -30,6 +38,7 @@ export default function Ecosystem() {
   const bangla = language === "bn";
   const tx = (en: string, bn: string) => bangla ? bn : en;
   const [filter, setFilter] = useState<PortfolioFilter>("all");
+  const [selectedRegionalNode, setSelectedRegionalNode] = useState<string | null>(null);
   const portfolioQuery = trpc.portfolio.list.useQuery();
   const projects = portfolioQuery.data ?? [];
   const filters: Array<{ value: PortfolioFilter; en: string; bn: string }> = [{value:"all",en:"All ventures",bn:"সব উদ্যোগ"},{value:"global",en:"Global AI",bn:"বৈশ্বিক AI"},{value:"bangladesh",en:"Bangladesh infrastructure",bn:"বাংলাদেশ অবকাঠামো"}];
@@ -100,7 +109,13 @@ export default function Ecosystem() {
           <div className="regional-map-legend"><span><i></i>{tx("Coordination core", "সমন্বয় কেন্দ্র")}</span><span><i></i>{tx("Regional connection point", "আঞ্চলিক সংযোগ বিন্দু")}</span></div>
           <p className="regional-map-note">{tx("Illustrative strategic lens—not a current facility census, operating footprint, or ownership claim.", "দৃষ্টান্তমূলক কৌশলগত লেন্স—বর্তমান স্থাপনা গণনা, পরিচালনাগত উপস্থিতি বা মালিকানা দাবি নয়।")}</p>
         </div>
-        <figure className="ecosystem-regional-map__figure"><img src="/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png" alt={tx("Illustrative 3D Bangladesh map connecting Dhaka, Chattogram, Sylhet, Rajshahi, and Khulna", "ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী ও খুলনাকে সংযুক্ত করা দৃষ্টান্তমূলক 3D বাংলাদেশ মানচিত্র")} /><figcaption>{tx("Map base: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON. Nodes are a strategic working lens.", "মানচিত্রের ভিত্তি: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON। নোডগুলো কৌশলগত কাজের লেন্স।")}</figcaption></figure>
+        <figure className="ecosystem-regional-map__figure">
+          <div className="regional-map-interactive">
+            <img src="/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png" alt={tx("Illustrative 3D Bangladesh map connecting Dhaka, Chattogram, Sylhet, Rajshahi, and Khulna", "ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী ও খুলনাকে সংযুক্ত করা দৃষ্টান্তমূলক 3D বাংলাদেশ মানচিত্র")} />
+            {regionalNodes.map((node) => <button type="button" key={node.id} className={`regional-map-node ${selectedRegionalNode === node.id ? "is-selected" : ""}`} style={{ left: node.left, top: node.top }} aria-label={tx(`${node.name}: ${node.role}. ${node.detail}`, `${node.bn}: ${node.roleBn}। ${node.detailBn}`)} aria-pressed={selectedRegionalNode === node.id} onClick={() => setSelectedRegionalNode(selectedRegionalNode === node.id ? null : node.id)}><span className="regional-map-node__dot" aria-hidden="true"></span><span className="regional-map-node__label"><b>{tx(node.name, node.bn)}</b><small>{tx(node.role, node.roleBn)}</small><em>{tx(node.detail, node.detailBn)}</em></span></button>)}
+          </div>
+          <figcaption>{tx("Hover or focus a node for context. Map base: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON. Nodes are a strategic working lens.", "প্রেক্ষাপট দেখতে নোডের ওপর হোভার করুন বা ফোকাস করুন। মানচিত্রের ভিত্তি: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON। নোডগুলো কৌশলগত কাজের লেন্স।")}</figcaption>
+        </figure>
       </section>
 
       <section className="ecosystem-catalogue" aria-labelledby="catalogue-heading">

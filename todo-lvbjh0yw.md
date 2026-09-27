@@ -44,3 +44,4 @@
 - [x] Add reduced-motion-safe animated connections between the existing homepage map nodes.
 - [x] Add concise bilingual Natural Earth / CC0 map-source attribution to the homepage Sources section.
 - [x] Add and verify a source-based, clearly illustrative Bangladesh regional-infrastructure map on the Ecosystem page, then save a checkpoint.
+- [x] Add bilingual hover/focus labels and keyboard-accessible selection states for all five Ecosystem regional map nodes, verify responsive rendering, and save a checkpoint.

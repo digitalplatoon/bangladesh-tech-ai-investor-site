@@ -28,4 +28,11 @@ describe("homepage SEO safeguards", () => {
     expect(ecosystemSource).toContain('/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png');
     expect(ecosystemSource).toContain("Illustrative strategic lens");
   });
+
+  it("provides accessible interactive context for all regional map nodes", () => {
+    expect(ecosystemSource.match(/className=\{`regional-map-node/g)).toHaveLength(1);
+    for (const node of ["Dhaka", "Chattogram", "Sylhet", "Rajshahi", "Khulna"]) expect(ecosystemSource).toContain(`name: "${node}"`);
+    expect(ecosystemSource).toContain("aria-pressed={selectedRegionalNode === node.id}");
+    expect(ecosystemSource).toContain("Hover or focus a node for context.");
+  });
 });
