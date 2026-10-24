@@ -67,6 +67,7 @@ export default function Ecosystem() {
 
   return (
     <main className="ecosystem-page" id="top" data-language={language}>
+      <a className="ecosystem-skip-link" href="#catalogue-heading">{tx("Skip to portfolio catalogue", "পোর্টফোলিও তালিকায় যান")}</a>
       <header className="ecosystem-header">
         <Link href="/" className="ecosystem-brand"><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD</b> {tx("Ecosystem", "ইকোসিস্টেম")}<small>{tx("OPERATING PORTFOLIO", "অপারেটিং পোর্টফোলিও")}</small></span></Link>
         <div className="ecosystem-header__actions"><LanguageToggle/><Link href="/" className="ecosystem-back"><ArrowLeft size={15} /> {tx("Bangladesh Tech & AI brief", "বাংলাদেশ Tech & AI ব্রিফ")}</Link></div>
@@ -91,13 +92,13 @@ export default function Ecosystem() {
 
       <section className="ecosystem-featured" aria-labelledby="featured-heading">
         <div className="ecosystem-section-heading"><div><p className="ecosystem-kicker"><span></span>{tx("Featured operator assets", "নির্বাচিত অপারেটর সম্পদ")}</p><h2 id="featured-heading">{tx("Three ventures that frame the portfolio.", "পোর্টফোলিওকে সংজ্ঞায়িত করে এমন তিনটি উদ্যোগ।")}</h2></div><p>{tx("Selected for their role in the global-AI and Bangladesh-infrastructure tracks—not as comparable performance claims.", "বৈশ্বিক-AI ও বাংলাদেশ অবকাঠামো ট্র্যাকে ভূমিকার জন্য নির্বাচিত—তুলনামূলক পারফরম্যান্স দাবির জন্য নয়।")}</p></div>
-        {portfolioQuery.isLoading && <div className="portfolio-loading">{tx("Loading the curated venture catalogue…", "বাছাইকৃত উদ্যোগ তালিকা লোড হচ্ছে…")}</div>}
-        {portfolioQuery.isError && <div className="portfolio-loading portfolio-loading--error">{tx("The catalogue is temporarily unavailable. Please return to the investor brief while this record is restored.", "তালিকাটি সাময়িকভাবে অনুপলব্ধ। এই রেকর্ড পুনরুদ্ধার হওয়া পর্যন্ত বিনিয়োগকারী ব্রিফে ফিরে যান।")}</div>}
+        {portfolioQuery.isLoading && <div className="portfolio-loading" role="status" aria-live="polite">{tx("Loading the curated venture catalogue…", "বাছাইকৃত উদ্যোগ তালিকা লোড হচ্ছে…")}</div>}
+        {portfolioQuery.isError && <div className="portfolio-loading portfolio-loading--error" role="alert">{tx("The catalogue is temporarily unavailable. Please return to the investor brief while this record is restored.", "তালিকাটি সাময়িকভাবে অনুপলব্ধ। এই রেকর্ড পুনরুদ্ধার হওয়া পর্যন্ত বিনিয়োগকারী ব্রিফে ফিরে যান।")}</div>}
         {!portfolioQuery.isLoading && !portfolioQuery.isError && <div className="featured-project-grid">
           {featuredProjects.map((project, index) => { const copy = projectCopy(project.name); return <article className={`featured-project featured-project--${index + 1}`} key={project.id}>
             <div className="featured-project__top"><span>{String(index + 1).padStart(2, "0")}</span><StatusBadge status={project.status} bangla={bangla} /></div>
             <div><p className="featured-project__category">{bangla ? copy.category ?? project.category : project.category} / {displayScope(project.marketScope, bangla)}</p><h3>{project.name}</h3><p>{bangla ? copy.description ?? project.shortDescription : project.shortDescription}</p></div>
-            {project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">{tx("Visit product", "পণ্য দেখুন")} <ArrowUpRight size={15} /></a> : <span className="featured-project__building">{tx("Portfolio record active", "পোর্টফোলিও রেকর্ড সক্রিয়")} <CircleDotDashed size={15} /></span>}
+            {project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer" aria-label={tx(`Visit ${project.name} product (opens in a new tab)`, `${project.name} পণ্য দেখুন (নতুন ট্যাবে খুলবে)`)}>{tx("Visit product", "পণ্য দেখুন")} <ArrowUpRight size={15} /></a> : <span className="featured-project__building">{tx("Portfolio record active", "পোর্টফোলিও রেকর্ড সক্রিয়")} <CircleDotDashed size={15} /></span>}
           </article>; })}
         </div>}
       </section>
@@ -117,7 +118,7 @@ export default function Ecosystem() {
             {regionalNodes.map((node) => <button type="button" key={node.id} className={`regional-map-node ${selectedRegionalNode === node.id ? "is-selected" : ""}`} style={{ left: node.left, top: node.top }} aria-label={tx(`${node.name}: ${node.role}. ${node.detail}`, `${node.bn}: ${node.roleBn}। ${node.detailBn}`)} aria-pressed={selectedRegionalNode === node.id} onClick={() => setSelectedRegionalNode(selectedRegionalNode === node.id ? null : node.id)}><span className="regional-map-node__dot" aria-hidden="true"></span><span className="regional-map-node__label"><b>{tx(node.name, node.bn)}</b><small>{tx(node.role, node.roleBn)}</small><em>{tx(node.detail, node.detailBn)}</em></span></button>)}
           </div>
           <button type="button" className="regional-map-reset" onClick={() => setSelectedRegionalNode(null)} disabled={!selectedRegionalNode} aria-label={tx("Reset regional map selection", "আঞ্চলিক মানচিত্রের নির্বাচন মুছুন")}>{tx("Reset map selection", "মানচিত্রের নির্বাচন মুছুন")}</button>
-          <p className="regional-map-status" aria-live="polite">{selectedNode ? tx(`${selectedNode.name} selected — ${selectedNode.role}.`, `${selectedNode.bn} নির্বাচিত — ${selectedNode.roleBn}।`) : tx("No regional node selected.", "কোনো আঞ্চলিক নোড নির্বাচিত নয়।")}</p>
+          <p className="regional-map-status">{selectedNode ? tx(`${selectedNode.name} selected — ${selectedNode.role}.`, `${selectedNode.bn} নির্বাচিত — ${selectedNode.roleBn}।`) : tx("No regional node selected.", "কোনো আঞ্চলিক নোড নির্বাচিত নয়।")}</p>
           <figcaption>{tx("Hover or focus a node for context. Map base: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON. Nodes are a strategic working lens.", "প্রেক্ষাপট দেখতে নোডের ওপর হোভার করুন বা ফোকাস করুন। মানচিত্রের ভিত্তি: Natural Earth 10m Admin 0 Countries, CC0 GeoJSON। নোডগুলো কৌশলগত কাজের লেন্স।")}</figcaption>
         </figure>
         <section className={`regional-map-summary ${selectedNode ? "has-selection" : ""}`} aria-labelledby="regional-map-summary-heading" aria-live="polite">
@@ -144,14 +145,14 @@ export default function Ecosystem() {
             <h3>{project.name}</h3>
             <p className="portfolio-card__description">{bangla ? copy.description ?? project.shortDescription : project.shortDescription}</p>
             {project.proofText && <p className="portfolio-card__proof"><Layers3 size={14} />{bangla ? copy.proof ?? "পোর্টফোলিও রেকর্ড নোট" : project.proofText}</p>}
-            {sourceCheck && <p className="portfolio-card__evidence"><BadgeCheck size={14} /><span>{tx("Public source checked", "পাবলিক উৎস যাচাই")}: <time>{sourceCheck}</time></span>{shouldShowSourcePage && <a href={sourcePageUrl} target="_blank" rel="noreferrer">{tx("Source page", "উৎস পৃষ্ঠা")} <ExternalLink size={12} /></a>}</p>}
-            <div className="portfolio-card__footer">{project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer">{tx("Open product", "পণ্য খুলুন")} <ArrowUpRight size={15} /></a> : <span>{tx("External link pending verification", "বাহ্যিক লিংক যাচাইাধীন")}</span>}<b>#{String(project.sortOrder).padStart(2, "0")}</b></div>
+            {sourceCheck && <p className="portfolio-card__evidence"><BadgeCheck size={14} /><span>{tx("Public source checked", "পাবলিক উৎস যাচাই")}: <time>{sourceCheck}</time></span>{shouldShowSourcePage && <a href={sourcePageUrl} target="_blank" rel="noreferrer" aria-label={tx(`${project.name} source page (opens in a new tab)`, `${project.name} উৎস পৃষ্ঠা (নতুন ট্যাবে খুলবে)`)}>{tx("Source page", "উৎস পৃষ্ঠা")} <ExternalLink size={12} /></a>}</p>}
+            <div className="portfolio-card__footer">{project.status === "live" && project.canonicalUrl ? <a href={project.canonicalUrl} target="_blank" rel="noreferrer" aria-label={tx(`Open ${project.name} product (opens in a new tab)`, `${project.name} পণ্য খুলুন (নতুন ট্যাবে খুলবে)`)}>{tx("Open product", "পণ্য খুলুন")} <ArrowUpRight size={15} /></a> : <span>{tx("External link pending verification", "বাহ্যিক লিংক যাচাইাধীন")}</span>}<b>#{String(project.sortOrder).padStart(2, "0")}</b></div>
           </article>; })}
         </div>}
       </section>
 
-      <section className="ecosystem-disclosure">
-        <div><p className="ecosystem-kicker"><span></span>{tx("Portfolio disclosure", "পোর্টফোলিও প্রকাশ")}</p><h2>{tx("Operational status is a diligence signal.", "অপারেটিং অবস্থা একটি ডিউ-ডিলিজেন্স সংকেত।")}</h2></div>
+      <section className="ecosystem-disclosure" aria-labelledby="disclosure-heading">
+        <div><p className="ecosystem-kicker"><span></span>{tx("Portfolio disclosure", "পোর্টফোলিও প্রকাশ")}</p><h2 id="disclosure-heading">{tx("Operational status is a diligence signal.", "অপারেটিং অবস্থা একটি ডিউ-ডিলিজেন্স সংকেত।")}</h2></div>
         <p>{tx("“Live” means that the catalogue contains a publicly available product destination reviewed for this release. “Building” means the venture is part of the StartBD operating portfolio but does not yet publish a validated product destination here. Source-attributed previews are static public-page captures, not independent proof of StartBD ownership, customer traction, booking availability, product quality, or commercial performance. The portfolio intentionally avoids unverified customer, revenue, compliance, rating, review, or performance claims.", "“লাইভ” মানে এই রিলিজের জন্য পর্যালোচিত একটি প্রকাশ্য পণ্য গন্তব্য তালিকায় রয়েছে। “নির্মাণাধীন” মানে উদ্যোগটি StartBD অপারেটিং পোর্টফোলিওর অংশ, কিন্তু এখানে এখনও যাচাইকৃত পণ্য গন্তব্য প্রকাশ করেনি। পাবলিক উৎস-ভিত্তিক প্রিভিউ হলো স্থির পেজ ক্যাপচার; এগুলো StartBD মালিকানা, গ্রাহক আকর্ষণ, বুকিং প্রাপ্যতা, পণ্যের মান বা বাণিজ্যিক কর্মদক্ষতার স্বতন্ত্র প্রমাণ নয়। পোর্টফোলিও ইচ্ছাকৃতভাবে অযাচাইকৃত গ্রাহক, রাজস্ব, কমপ্লায়েন্স, রেটিং, রিভিউ বা পারফরম্যান্স দাবি এড়িয়ে চলে।")}</p>
       </section>
 

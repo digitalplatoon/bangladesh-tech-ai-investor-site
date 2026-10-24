@@ -47,7 +47,7 @@ describe("homepage SEO safeguards", () => {
   it("exposes filter state and map selection changes semantically", () => {
     expect(ecosystemSource).toContain('role="group" aria-label={tx("Filter ventures by market scope"');
     expect(ecosystemSource).toContain("aria-pressed={filter === item.value}");
-    expect(ecosystemSource).toContain('className="regional-map-status" aria-live="polite"');
+    expect(ecosystemSource).toContain('className="regional-map-status"');
     expect(ecosystemSource).toContain("No regional node selected.");
   });
 
@@ -57,5 +57,19 @@ describe("homepage SEO safeguards", () => {
     expect(ecosystemSource).toContain("Selected node brief");
     expect(ecosystemSource).toContain("Choose a regional node");
     expect(ecosystemSource).toContain("Illustrative lens");
+  });
+
+  it("supports keyboard navigation and clear external-link announcements", () => {
+    expect(ecosystemSource).toContain('className="ecosystem-skip-link" href="#catalogue-heading"');
+    expect(ecosystemSource).toContain("opens in a new tab");
+    expect(ecosystemSource).toContain('aria-labelledby="disclosure-heading"');
+    expect(ecosystemSource).toContain('id="disclosure-heading"');
+    expect(ecosystemSource).toContain('role="status" aria-live="polite"');
+    expect(ecosystemSource).toContain('role="alert"');
+  });
+
+  it("keeps Ecosystem images and new-tab links accessible", () => {
+    expect(ecosystemSource.match(/<img\b/g)).toHaveLength(ecosystemSource.match(/\balt=/g)?.length ?? 0);
+    expect(ecosystemSource).toContain('target="_blank" rel="noreferrer" aria-label={tx(');
   });
 });

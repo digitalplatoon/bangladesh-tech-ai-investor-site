@@ -47,3 +47,4 @@
 - [x] Add bilingual hover/focus labels and keyboard-accessible selection states for all five Ecosystem regional map nodes, verify responsive rendering, and save a checkpoint.
 - [x] Audit the Ecosystem page for additional UI and accessibility gaps; add semantic filter pressed states, a live regional-map selection announcement, and verify responsive presentation.
 - [x] Add a bilingual, accessible summary panel below the Ecosystem regional map with selected-node details and a clear empty state; verify tests, build, SSR, and mobile layout.
+- [x] Complete a comprehensive Ecosystem accessibility audit: verify headings, landmarks, image alternatives, accessible names, keyboard focus, skip navigation, live regions, external-link announcements, map controls, responsive behavior, tests, build, and browser console; apply and validate focused fixes.
