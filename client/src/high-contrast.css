@@ -1,0 +1,48 @@
+html.high-contrast {
+  --ink: #000;
+  --paper: #fff;
+  --soft: #f2f2f2;
+  --muted: #1f2d3d;
+  --line: #5f6b75;
+  --blue: #003ea8;
+  --teal: #005f56;
+  --green: #075f35;
+  --amber: #713800;
+  --yellow: #ffea00;
+}
+
+html.high-contrast body { background: #fff; color: #000; }
+html.high-contrast .site-header,
+html.high-contrast .ecosystem-header { background: #fff; border-color: #5f6b75; }
+html.high-contrast nav button,
+html.high-contrast .lang-button,
+html.high-contrast .ecosystem-back { color: #16212b !important; }
+html.high-contrast nav button:hover,
+html.high-contrast .ecosystem-back:hover { color: #003ea8 !important; }
+html.high-contrast .source-button { background: #000 !important; color: #fff !important; }
+
+.contrast-toggle { min-width: 36px; height: 34px !important; gap: 5px; padding: 0 8px !important; border: 1px solid transparent; color: #44546a !important; }
+.contrast-toggle:hover { color: #003ea8 !important; }
+.contrast-toggle[aria-pressed="true"] { border-color: currentColor; background: #eef3ff !important; color: #003ea8 !important; }
+.contrast-toggle__label { font-size: 10px; font-weight: 700; letter-spacing: .2px; }
+
+html.high-contrast .contrast-toggle { border-color: #000; background: #fff !important; color: #000 !important; }
+html.high-contrast .contrast-toggle[aria-pressed="true"] { background: #000 !important; color: #fff !important; }
+html.high-contrast .hero-summary,
+html.high-contrast .ecosystem-hero__summary,
+html.high-contrast .ecosystem-section-heading > p,
+html.high-contrast .portfolio-card__description,
+html.high-contrast .portfolio-card__evidence { color: #1f2d3d; }
+html.high-contrast .portfolio-filter button { border-color: #4a5560; color: #16212b; }
+html.high-contrast .portfolio-card__top > span,
+html.high-contrast .portfolio-card__footer > span,
+html.high-contrast .portfolio-card__footer b,
+html.high-contrast .portfolio-card__visual-label { color: #263746; }
+html.high-contrast .ecosystem-kicker,
+html.high-contrast .featured-project__category { color: #263746; }
+html.high-contrast .ecosystem-disclosure,
+html.high-contrast .ecosystem-footer { background: #000; }
+
+@media (max-width: 900px) {
+  html.high-contrast nav { background: #fff; border-color: #5f6b75; }
+}

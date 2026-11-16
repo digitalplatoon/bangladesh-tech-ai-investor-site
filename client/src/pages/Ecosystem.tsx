@@ -5,6 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { formatPortfolioSourceCheck, getPortfolioVisualTreatment, portfolioMatchesMarketScope, portfolioStatusLabels, type PortfolioFilter, type PortfolioStatus } from "@/lib/portfolioPresentation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
+import ContrastToggle from "@/contexts/ContrastContext";
 
 const portfolioBangla: Record<string, { category?: string; description?: string; proof?: string }> = {
   "Interior of AI": { category:"ডিজাইন AI", description:"বাড়ির মালিক, ডিজাইনার ও প্রপার্টি পেশাদারদের জন্য AI-চালিত রুম রিডিজাইন ও ইন্টেরিয়র ভিজ্যুয়ালাইজেশন।" },
@@ -70,7 +71,7 @@ export default function Ecosystem() {
       <a className="ecosystem-skip-link" href="#catalogue-heading">{tx("Skip to portfolio catalogue", "পোর্টফোলিও তালিকায় যান")}</a>
       <header className="ecosystem-header">
         <Link href="/" className="ecosystem-brand"><span className="ecosystem-brand__mark" aria-hidden="true"><i></i><i></i></span><span><b>StartBD</b> {tx("Ecosystem", "ইকোসিস্টেম")}<small>{tx("OPERATING PORTFOLIO", "অপারেটিং পোর্টফোলিও")}</small></span></Link>
-        <div className="ecosystem-header__actions"><LanguageToggle/><Link href="/" className="ecosystem-back"><ArrowLeft size={15} /> {tx("Bangladesh Tech & AI brief", "বাংলাদেশ Tech & AI ব্রিফ")}</Link></div>
+        <div className="ecosystem-header__actions"><LanguageToggle/><ContrastToggle/><Link href="/" className="ecosystem-back"><ArrowLeft size={15} /> {tx("Bangladesh Tech & AI brief", "বাংলাদেশ Tech & AI ব্রিফ")}</Link></div>
       </header>
 
       <section className="ecosystem-hero">

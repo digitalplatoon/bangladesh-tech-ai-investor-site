@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { Head } from "./components/Head";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
+import { ContrastProvider } from "./contexts/ContrastContext";
 import AdminPortfolio from "./pages/AdminPortfolio";
 import Ecosystem from "./pages/Ecosystem";
 import Home from "./pages/Home";
@@ -37,11 +38,13 @@ function App() {
         // switchable
       >
         <LanguageProvider>
+        <ContrastProvider>
         <TooltipProvider>
           <Head />
           <Toaster />
           <Router />
         </TooltipProvider>
+        </ContrastProvider>
         </LanguageProvider>
       </ThemeProvider>
     </ErrorBoundary>

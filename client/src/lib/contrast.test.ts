@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 
 const ecosystemCss = readFileSync(new URL("../ecosystem.css", import.meta.url), "utf8");
+const contrastCss = readFileSync(new URL("../high-contrast.css", import.meta.url), "utf8");
+const contrastContext = readFileSync(new URL("../contexts/ContrastContext.tsx", import.meta.url), "utf8");
+const homeSource = readFileSync(new URL("../pages/Home.tsx", import.meta.url), "utf8");
+const ecosystemSource = readFileSync(new URL("../pages/Ecosystem.tsx", import.meta.url), "utf8");
 
 describe("Ecosystem contrast safeguards", () => {
   it("keeps the complete visual stylesheet and dark fallback overlay", () => {
@@ -15,5 +19,23 @@ describe("Ecosystem contrast safeguards", () => {
     expect(ecosystemCss).toContain(".portfolio-card__footer b{color:#526273");
     expect(ecosystemCss).toContain(".portfolio-card__visual-label{min-height:14px;margin:8px 0 0;color:#526273");
     expect(ecosystemCss).toContain(".featured-project__top>span{color:#8c4f0f");
+  });
+});
+
+describe("High-contrast display preference", () => {
+  it("persists the preference and exposes a pressed accessible toggle", () => {
+    expect(contrastContext).toContain('const STORAGE_KEY = "bangladesh-tech-ai-high-contrast"');
+    expect(contrastContext).toContain('document.documentElement.classList.toggle("high-contrast", highContrast)');
+    expect(contrastContext).toContain('window.localStorage.setItem(STORAGE_KEY, highContrast ? "on" : "off")');
+    expect(contrastContext).toContain("aria-pressed={highContrast}");
+    expect(homeSource).toContain("<ContrastToggle/>");
+    expect(ecosystemSource).toContain("<ContrastToggle/>");
+  });
+
+  it("defines a distinct high-contrast palette and active control state", () => {
+    expect(contrastCss).toContain("html.high-contrast");
+    expect(contrastCss).toContain(".contrast-toggle[aria-pressed=\"true\"]");
+    expect(contrastCss).toContain("--line: #5f6b75");
+    expect(contrastCss).toContain("background: #000 !important; color: #fff !important");
   });
 });
