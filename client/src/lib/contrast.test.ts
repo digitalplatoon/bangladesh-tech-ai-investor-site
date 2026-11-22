@@ -25,11 +25,20 @@ describe("Ecosystem contrast safeguards", () => {
 describe("High-contrast display preference", () => {
   it("persists the preference and exposes a pressed accessible toggle", () => {
     expect(contrastContext).toContain('const STORAGE_KEY = "bangladesh-tech-ai-high-contrast"');
+    expect(contrastContext).toContain('const PREFERS_CONTRAST_QUERY = "(prefers-contrast: more)"');
+    expect(contrastContext).toContain("window.matchMedia(PREFERS_CONTRAST_QUERY).matches");
     expect(contrastContext).toContain('document.documentElement.classList.toggle("high-contrast", highContrast)');
     expect(contrastContext).toContain('window.localStorage.setItem(STORAGE_KEY, highContrast ? "on" : "off")');
     expect(contrastContext).toContain("aria-pressed={highContrast}");
     expect(homeSource).toContain("<ContrastToggle/>");
     expect(ecosystemSource).toContain("<ContrastToggle/>");
+  });
+
+  it("follows live OS contrast changes only until the user makes an explicit choice", () => {
+    expect(contrastContext).toContain("if (hasExplicitPreference || typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") return;");
+    expect(contrastContext).toContain('mediaQuery.addEventListener?.("change", handleChange)');
+    expect(contrastContext).toContain("setHasExplicitPreference(true)");
+    expect(contrastContext).toContain("if (!hasExplicitPreference) return;");
   });
 
   it("defines a distinct high-contrast palette and active control state", () => {

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const STORAGE_KEY = "bangladesh-tech-ai-high-contrast";
+const PREFERS_CONTRAST_QUERY = "(prefers-contrast: more)";
 
 type ContrastContextValue = {
   highContrast: boolean;
@@ -12,28 +13,52 @@ type ContrastContextValue = {
 
 const ContrastContext = createContext<ContrastContextValue | undefined>(undefined);
 
-function readPreference() {
-  if (typeof window === "undefined") return false;
+function readStoredPreference(): boolean | null {
+  if (typeof window === "undefined") return null;
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "on";
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "on") return true;
+    if (stored === "off") return false;
   } catch {
-    return false;
+    // localStorage can be unavailable in private browsing or embedded previews.
   }
+  return null;
+}
+
+function readSystemPreference() {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function"
+    ? window.matchMedia(PREFERS_CONTRAST_QUERY).matches
+    : false;
 }
 
 export function ContrastProvider({ children }: { children: ReactNode }) {
-  const [highContrast, setHighContrast] = useState(readPreference);
+  const [hasExplicitPreference, setHasExplicitPreference] = useState(() => readStoredPreference() !== null);
+  const [highContrast, setHighContrast] = useState(() => readStoredPreference() ?? readSystemPreference());
+
+  useEffect(() => {
+    if (hasExplicitPreference || typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mediaQuery = window.matchMedia(PREFERS_CONTRAST_QUERY);
+    const handleChange = (event: MediaQueryListEvent) => setHighContrast(event.matches);
+    mediaQuery.addEventListener?.("change", handleChange);
+    return () => mediaQuery.removeEventListener?.("change", handleChange);
+  }, [hasExplicitPreference]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("high-contrast", highContrast);
+    if (!hasExplicitPreference) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, highContrast ? "on" : "off");
     } catch {
       // localStorage can be unavailable in private browsing or embedded previews.
     }
-  }, [highContrast]);
+  }, [hasExplicitPreference, highContrast]);
 
-  return <ContrastContext.Provider value={{ highContrast, toggleHighContrast: () => setHighContrast((current) => !current) }}>{children}</ContrastContext.Provider>;
+  const toggleHighContrast = () => {
+    setHasExplicitPreference(true);
+    setHighContrast((current) => !current);
+  };
+
+  return <ContrastContext.Provider value={{ highContrast, toggleHighContrast }}>{children}</ContrastContext.Provider>;
 }
 
 export function useContrast() {
