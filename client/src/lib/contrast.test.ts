@@ -27,7 +27,8 @@ describe("High-contrast display preference", () => {
   it("persists the preference and exposes a pressed accessible toggle", () => {
     expect(contrastContext).toContain('const STORAGE_KEY = "bangladesh-tech-ai-high-contrast"');
     expect(contrastContext).toContain('const PREFERS_CONTRAST_QUERY = "(prefers-contrast: more)"');
-    expect(contrastContext).toContain("window.matchMedia(PREFERS_CONTRAST_QUERY).matches");
+    expect(contrastContext).toContain("window.matchMedia(query).matches");
+    expect(contrastContext).toContain("readSystemPreference(PREFERS_CONTRAST_QUERY)");
     expect(contrastContext).toContain('document.documentElement.classList.toggle("high-contrast", highContrast)');
     expect(contrastContext).toContain('window.localStorage.setItem(STORAGE_KEY, highContrast ? "on" : "off")');
     expect(contrastContext).toContain("aria-pressed={highContrast}");
@@ -55,7 +56,20 @@ describe("High-contrast display preference", () => {
     expect(settingsSource).toContain("resetAccessibilityPreferences");
     expect(contrastContext).toContain("window.localStorage.removeItem(STORAGE_KEY)");
     expect(contrastContext).toContain("setHasExplicitPreference(false)");
-    expect(contrastContext).toContain("setHighContrast(readSystemPreference())");
+    expect(contrastContext).toContain("setHighContrast(readSystemPreference(PREFERS_CONTRAST_QUERY))");
     expect(contrastCss).toContain(".accessibility-settings__reset");
+  });
+
+  it("provides temporary reset confirmation and readability controls", () => {
+    expect(settingsSource).toContain("role=\"status\"");
+    expect(settingsSource).toContain("Accessibility preferences reset to system defaults.");
+    expect(settingsSource).toContain("aria-pressed={largeText}");
+    expect(settingsSource).toContain("aria-pressed={reduceMotion}");
+    expect(contrastContext).toContain('const TEXT_SIZE_STORAGE_KEY = "bangladesh-tech-ai-large-text"');
+    expect(contrastContext).toContain('const MOTION_STORAGE_KEY = "bangladesh-tech-ai-reduce-motion"');
+    expect(contrastContext).toContain('document.documentElement.classList.toggle("text-size-large", largeText)');
+    expect(contrastContext).toContain('document.documentElement.classList.toggle("reduce-motion", reduceMotion)');
+    expect(contrastCss).toContain("html.text-size-large");
+    expect(contrastCss).toContain("html.reduce-motion *");
   });
 });

@@ -48,17 +48,34 @@ html.high-contrast .ecosystem-footer { background: #000; }
 .accessibility-settings summary::-webkit-details-marker { display: none; }
 .accessibility-settings summary:hover,
 .accessibility-settings[open] summary { border-color: #9aa7b4; color: #003ea8; }
-.accessibility-settings__panel { position: absolute; top: calc(100% + 8px); right: 0; display: grid; gap: 7px; min-width: 210px; padding: 10px; background: #fff; border: 1px solid #9aa7b4; box-shadow: 0 10px 24px rgba(10,25,47,.16); }
+.accessibility-settings__panel { position: absolute; top: calc(100% + 8px); right: 0; display: grid; gap: 7px; min-width: 240px; padding: 10px; background: #fff; border: 1px solid #9aa7b4; box-shadow: 0 10px 24px rgba(10,25,47,.16); }
 .accessibility-settings__panel .contrast-toggle,
-.accessibility-settings__reset { width: 100%; justify-content: flex-start; }
-.accessibility-settings__reset { min-height: 34px; gap: 7px; color: #263746 !important; font-size: 11px !important; }
+.accessibility-settings__reset,
+.accessibility-settings__option { width: 100%; justify-content: flex-start; }
+.accessibility-settings__reset,
+.accessibility-settings__option { min-height: 34px; gap: 7px; color: #263746 !important; font-size: 11px !important; }
+.accessibility-settings__option strong { margin-left: auto; font-size: 9px; letter-spacing: .7px; }
+.accessibility-settings__option[aria-pressed="true"] { background: #eef3ff !important; color: #003ea8 !important; }
 .accessibility-settings__reset:hover { color: #003ea8 !important; background: #eef3ff !important; }
+.accessibility-settings__confirmation { margin: 2px 1px 0; color: #075f35; font-size: 10px; line-height: 1.35; }
 html.high-contrast .accessibility-settings summary { border-color: #000; color: #000; }
 html.high-contrast .accessibility-settings[open] summary,
 html.high-contrast .accessibility-settings__panel { border-color: #000; }
 html.high-contrast .accessibility-settings__panel { background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
-html.high-contrast .accessibility-settings__reset { color: #000 !important; }
+html.high-contrast .accessibility-settings__reset,
+html.high-contrast .accessibility-settings__option { color: #000 !important; }
+html.high-contrast .accessibility-settings__option[aria-pressed="true"] { background: #e6efff !important; color: #000 !important; }
 html.high-contrast .accessibility-settings__reset:hover { background: #e6efff !important; color: #000 !important; }
+html.high-contrast .accessibility-settings__confirmation { color: #075f35; }
+
+html.text-size-large { font-size: 112.5%; }
+html.text-size-large body { line-height: 1.55; }
+html.text-size-large .site-header,
+html.text-size-large .ecosystem-header { min-height: 82px; }
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.001ms !important; }
 
 @media (max-width: 900px) {
   html.high-contrast nav { background: #fff; border-color: #5f6b75; }
