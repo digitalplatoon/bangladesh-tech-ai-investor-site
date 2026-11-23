@@ -72,4 +72,18 @@ describe("High-contrast display preference", () => {
     expect(contrastCss).toContain("html.text-size-large");
     expect(contrastCss).toContain("html.reduce-motion *");
   });
+
+  it("provides brief saved feedback and explanatory tooltips for every setting", () => {
+    expect(settingsSource).toContain("Preferences saved.");
+    expect(settingsSource).toContain("setSavedMessage(true)");
+    expect(settingsSource).toContain("window.setTimeout(() => setSavedMessage(false), 2200)");
+    expect(settingsSource).toContain("largeText ? (isBangla ? \"বড়\" : \"Large\") : (isBangla ? \"ডিফল্ট\" : \"Default\")");
+    expect(settingsSource).toContain("<Tooltip>");
+    expect(settingsSource).toContain("Increase contrast for text and interface elements");
+    expect(settingsSource).toContain("Increase the site font size for easier reading");
+    expect(settingsSource).toContain("Minimize animations and interface transitions");
+    expect(settingsSource).toContain("Return all accessibility choices to system or site defaults");
+    expect(contrastContext).toContain("onChanged?: () => void");
+    expect(contrastContext).toContain("onChanged?.()");
+  });
 });

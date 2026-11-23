@@ -127,13 +127,13 @@ export function useContrast() {
   return context;
 }
 
-export default function ContrastToggle() {
+export default function ContrastToggle({ onChanged }: { onChanged?: () => void }) {
   const { highContrast, toggleHighContrast } = useContrast();
   const { language } = useLanguage();
   const label = highContrast ? "Turn off high contrast" : "Turn on high contrast";
   const labelBn = highContrast ? "উচ্চ কনট্রাস্ট বন্ধ করুন" : "উচ্চ কনট্রাস্ট চালু করুন";
   return (
-    <Button variant="ghost" type="button" className="contrast-toggle" onClick={toggleHighContrast} title={language === "bn" ? labelBn : label} aria-label={language === "bn" ? labelBn : label} aria-pressed={highContrast}>
+    <Button variant="ghost" type="button" className="contrast-toggle" onClick={() => { toggleHighContrast(); onChanged?.(); }} title={language === "bn" ? labelBn : label} aria-label={language === "bn" ? labelBn : label} aria-pressed={highContrast}>
       <Contrast size={16} aria-hidden="true" />
       <span className="contrast-toggle__label">{highContrast ? "AA" : "A"}</span>
     </Button>
