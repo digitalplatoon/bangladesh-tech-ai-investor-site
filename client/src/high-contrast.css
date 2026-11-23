@@ -43,6 +43,25 @@ html.high-contrast .featured-project__category { color: #263746; }
 html.high-contrast .ecosystem-disclosure,
 html.high-contrast .ecosystem-footer { background: #000; }
 
+.accessibility-settings { position: relative; z-index: 50; }
+.accessibility-settings summary { display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 8px; border: 1px solid transparent; color: #44546a; cursor: pointer; font-size: 12px; list-style: none; }
+.accessibility-settings summary::-webkit-details-marker { display: none; }
+.accessibility-settings summary:hover,
+.accessibility-settings[open] summary { border-color: #9aa7b4; color: #003ea8; }
+.accessibility-settings__panel { position: absolute; top: calc(100% + 8px); right: 0; display: grid; gap: 7px; min-width: 210px; padding: 10px; background: #fff; border: 1px solid #9aa7b4; box-shadow: 0 10px 24px rgba(10,25,47,.16); }
+.accessibility-settings__panel .contrast-toggle,
+.accessibility-settings__reset { width: 100%; justify-content: flex-start; }
+.accessibility-settings__reset { min-height: 34px; gap: 7px; color: #263746 !important; font-size: 11px !important; }
+.accessibility-settings__reset:hover { color: #003ea8 !important; background: #eef3ff !important; }
+html.high-contrast .accessibility-settings summary { border-color: #000; color: #000; }
+html.high-contrast .accessibility-settings[open] summary,
+html.high-contrast .accessibility-settings__panel { border-color: #000; }
+html.high-contrast .accessibility-settings__panel { background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+html.high-contrast .accessibility-settings__reset { color: #000 !important; }
+html.high-contrast .accessibility-settings__reset:hover { background: #e6efff !important; color: #000 !important; }
+
 @media (max-width: 900px) {
   html.high-contrast nav { background: #fff; border-color: #5f6b75; }
+  .accessibility-settings summary span { display: none; }
+  .accessibility-settings__panel { right: -8px; }
 }

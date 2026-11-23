@@ -9,6 +9,7 @@ const PREFERS_CONTRAST_QUERY = "(prefers-contrast: more)";
 type ContrastContextValue = {
   highContrast: boolean;
   toggleHighContrast: () => void;
+  resetAccessibilityPreferences: () => void;
 };
 
 const ContrastContext = createContext<ContrastContextValue | undefined>(undefined);
@@ -58,7 +59,17 @@ export function ContrastProvider({ children }: { children: ReactNode }) {
     setHighContrast((current) => !current);
   };
 
-  return <ContrastContext.Provider value={{ highContrast, toggleHighContrast }}>{children}</ContrastContext.Provider>;
+  const resetAccessibilityPreferences = () => {
+    setHasExplicitPreference(false);
+    setHighContrast(readSystemPreference());
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // localStorage can be unavailable in private browsing or embedded previews.
+    }
+  };
+
+  return <ContrastContext.Provider value={{ highContrast, toggleHighContrast, resetAccessibilityPreferences }}>{children}</ContrastContext.Provider>;
 }
 
 export function useContrast() {

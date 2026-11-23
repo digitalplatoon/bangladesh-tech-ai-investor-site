@@ -6,6 +6,7 @@ const contrastCss = readFileSync(new URL("../high-contrast.css", import.meta.url
 const contrastContext = readFileSync(new URL("../contexts/ContrastContext.tsx", import.meta.url), "utf8");
 const homeSource = readFileSync(new URL("../pages/Home.tsx", import.meta.url), "utf8");
 const ecosystemSource = readFileSync(new URL("../pages/Ecosystem.tsx", import.meta.url), "utf8");
+const settingsSource = readFileSync(new URL("../components/AccessibilitySettings.tsx", import.meta.url), "utf8");
 
 describe("Ecosystem contrast safeguards", () => {
   it("keeps the complete visual stylesheet and dark fallback overlay", () => {
@@ -30,8 +31,8 @@ describe("High-contrast display preference", () => {
     expect(contrastContext).toContain('document.documentElement.classList.toggle("high-contrast", highContrast)');
     expect(contrastContext).toContain('window.localStorage.setItem(STORAGE_KEY, highContrast ? "on" : "off")');
     expect(contrastContext).toContain("aria-pressed={highContrast}");
-    expect(homeSource).toContain("<ContrastToggle/>");
-    expect(ecosystemSource).toContain("<ContrastToggle/>");
+    expect(homeSource).toContain("<AccessibilitySettings/>");
+    expect(ecosystemSource).toContain("<AccessibilitySettings/>");
   });
 
   it("follows live OS contrast changes only until the user makes an explicit choice", () => {
@@ -46,5 +47,15 @@ describe("High-contrast display preference", () => {
     expect(contrastCss).toContain(".contrast-toggle[aria-pressed=\"true\"]");
     expect(contrastCss).toContain("--line: #5f6b75");
     expect(contrastCss).toContain("background: #000 !important; color: #fff !important");
+  });
+
+  it("offers an accessible reset action that returns to the OS default", () => {
+    expect(settingsSource).toContain("<details className=\"accessibility-settings\">");
+    expect(settingsSource).toContain("Reset accessibility preferences to system defaults");
+    expect(settingsSource).toContain("resetAccessibilityPreferences");
+    expect(contrastContext).toContain("window.localStorage.removeItem(STORAGE_KEY)");
+    expect(contrastContext).toContain("setHasExplicitPreference(false)");
+    expect(contrastContext).toContain("setHighContrast(readSystemPreference())");
+    expect(contrastCss).toContain(".accessibility-settings__reset");
   });
 });
