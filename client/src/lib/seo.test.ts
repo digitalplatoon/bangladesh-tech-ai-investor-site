@@ -4,12 +4,24 @@ import { describe, expect, it } from "vitest";
 const homeSource = readFileSync(new URL("../pages/Home.tsx", import.meta.url), "utf8");
 const ecosystemSource = readFileSync(new URL("../pages/Ecosystem.tsx", import.meta.url), "utf8");
 const viteSource = readFileSync(new URL("../../../server/_core/vite.ts", import.meta.url), "utf8");
+const prefetchSource = readFileSync(new URL("../ssr/prefetch.ts", import.meta.url), "utf8");
 
 describe("homepage SEO safeguards", () => {
   it("publishes six focused crawler-visible keywords", () => {
-    const match = viteSource.match(/const siteKeywords = \"([^\"]+)\"/);
-    expect(match?.[1]?.split(", ").filter(Boolean)).toHaveLength(6);
-    expect(viteSource).toContain('<meta name="keywords" content="${siteKeywords}" />');
+    const match = viteSource.match(/const fallbackKeywords = \[([^\]]+)\]/);
+    expect(match?.[1]?.split(",").filter(Boolean)).toHaveLength(6);
+    expect(viteSource).toContain('<meta name="keywords" content="${escapeHtml(keywords)}" />');
+  });
+
+  it("publishes route-specific social previews and crawl directives", () => {
+    expect(prefetchSource).toContain("keywords: siteKeywords");
+    expect(prefetchSource).toContain('keywords: ["StartBD Ecosystem", "Bangladesh digital infrastructure", "global AI portfolio", "Bangladesh startups", "AI ventures", "venture portfolio"]');
+    expect(prefetchSource).toContain('const siteImagePath = "/manus-storage/bangladesh-map-3d_3c60f287.png"');
+    expect(prefetchSource).toContain("imagePath: siteImagePath");
+    expect(prefetchSource).toContain('imagePath: "/manus-storage/bangladesh-regional-infrastructure-map_672bfb6e.png"');
+    expect(viteSource).toContain('<meta property="og:image" content="${escapeHtml(image)}" />');
+    expect(viteSource).toContain('<meta name="twitter:image" content="${escapeHtml(image)}" />');
+    expect(viteSource).toContain('<meta name="robots" content="${head.noindex || head.notFound ? "noindex, follow" : "index, follow"}" />');
   });
 
   it("gives every homepage image an alt attribute", () => {

@@ -11,25 +11,29 @@ import type { HeadMeta } from "../../client/src/ssr/prefetch";
 
 const canonicalOrigin = process.env.CANONICAL_ORIGIN ?? "https://bdtechai2030-d7t9xt5k.manus.space";
 const siteName = process.env.SITE_NAME ?? "Bangladesh Tech & AI";
-const siteKeywords = "Bangladesh AI investment, Bangladesh technology, Bengali NLP, AI-enabled ITES, fintech AI, agritech AI";
+const fallbackKeywords = ["Bangladesh AI investment", "Bangladesh technology", "Bengali NLP", "AI-enabled ITES", "fintech AI", "agritech AI"];
 const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 function headTags(head: HeadMeta) {
   const title = escapeHtml(head.title);
   const description = escapeHtml(head.description);
   const canonical = head.canonicalPath && canonicalOrigin ? `${canonicalOrigin}${head.canonicalPath}` : "";
+  const keywords = (head.keywords?.length ? head.keywords : fallbackKeywords).slice(0, 8).join(", ");
+  const image = head.imagePath && canonicalOrigin ? `${canonicalOrigin}${head.imagePath}` : "";
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
-    `<meta name="keywords" content="${siteKeywords}" />`,
+    `<meta name="keywords" content="${escapeHtml(keywords)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
+    image ? `<meta property="og:image" content="${escapeHtml(image)}" />` : "",
     `<meta name="twitter:card" content="summary" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
+    image ? `<meta name="twitter:image" content="${escapeHtml(image)}" />` : "",
     canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />` : "",
-    head.noindex || head.notFound ? `<meta name="robots" content="noindex, follow" />` : "",
+    `<meta name="robots" content="${head.noindex || head.notFound ? "noindex, follow" : "index, follow"}" />`,
   ].join("\n");
 }
 function composeHtml(template: string, html: string, head: HeadMeta, state: unknown) {
@@ -111,7 +115,7 @@ export function serveStatic(app: Express) {
     } catch (error) {
       console.error("[SSR] render failed, serving shell:", error);
       const template = await fs.promises.readFile(templatePath, "utf-8");
-      res.status(200).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" }).end(composeHtml(template, "", { title: siteName, description: "Bangladesh technology and AI investor opportunity research." }, {}));
+      res.status(200).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" }).end(composeHtml(template, "", { title: siteName, description: "Bangladesh technology and AI investor opportunity research.", keywords: fallbackKeywords, imagePath: "/manus-storage/bangladesh-map-3d_3c60f287.png" }, {}));
     }
   });
 }
